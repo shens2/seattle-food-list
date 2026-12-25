@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="44" viewBox="0 0 64 44" fill="none">
+  <!-- Small ceramic dipping plate with dark soy sauce & green wasabi dab -->
+  <g>
+    <!-- Plate outer shadow & rim -->
+    <ellipse cx="32" cy="27" rx="28" ry="13.5" fill="#18312A"/>
+    <ellipse cx="32" cy="24.5" rx="27.5" ry="12.8" fill="#FFF1D7" stroke="#18312A" stroke-width="1.6"/>
+    <!-- Inner plate well -->
+    <ellipse cx="32" cy="24" rx="22" ry="9.5" fill="#DCE5D5"/>
+    <!-- Dark glossy soy sauce pool -->
+    <ellipse cx="31.5" cy="24.8" rx="18.5" ry="7.4" fill="#3D2E19"/>
+    <ellipse cx="31" cy="24.2" rx="16.2" ry="5.8" fill="#523D1D"/>
+    <!-- Soy sauce sheen highlight -->
+    <path d="M 19 23.2 C 22 20.4 29 19.8 34 20.5" stroke="#9F7032" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+    <path d="M 21 26.8 C 25 28.4 33 28.6 38 27.2" stroke="#241509" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+    <!-- Fresh green wasabi mound resting on the right rim -->
+    <path d="M 41 18.2 C 41.5 14.2 46.2 11.4 49.4 13.8 C 51.8 11.6 55.6 13.6 55.2 17.6 C 55.8 19.6 53.2 21.6 48.2 21.6 C 43.4 21.6 40.4 19.8 41 18.2 Z" fill="#799852" stroke="#18312A" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M 44 17.2 C 45.2 14.4 48.8 13.4 51.2 15.2 C 50.4 17.6 46.8 18.8 44 17.2 Z" fill="#A8B969"/>
+  </g>
+</svg>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logo Playground — Samuel's Seattle List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, sans-serif;
+      background: #F2F4F3;
+      color: #18312A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page-head {
+      background: #18312A;
+      color: #F2F4F3;
+      padding: 28px 24px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .page-head-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .page-head h1 { margin: 0 0 4px; font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.025em; }
+    .page-head p { margin: 0; color: rgba(242,244,243,0.78); font-size: 14px; }
+    .section-band {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 0;
+    }
+    .section-band h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #162425;
+    }
+    .section-band p {
+      margin: 0;
+      font-size: 13px;
+      color: #506660;
+    }
+    .section-badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(196,125,44,0.16);
+      color: #9E4315;
+      font-size: 11px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 24px 44px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .logo-card {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(24,49,42,0.13);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 200ms cubic-bezier(0.22, 1.28, 0.36, 1), box-shadow 200ms ease, border-color 180ms ease;
+    }
+    .logo-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(24,49,42,0.1); }
+    .logo-card.picked { border-color: #C47D2C; box-shadow: 0 0 0 3px rgba(196,125,44,0.2); }
+
+    .stage-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .stage {
+      padding: 24px 16px;
+      display: grid;
+      place-items: center;
+      gap: 10px;
+    }
+    .stage.light { background: #F2F4F3; }
+    .stage.dark { background: #162425; }
+    .stage.dune { background: linear-gradient(180deg, #162425 0%, #3A2212 72%, #6E2B0C 100%); }
+    .stage img { width: 88px; height: 88px; object-fit: contain; display: block; }
+    .stage-tag {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.6;
+      color: #18312A;
+    }
+    .stage.dark .stage-tag { color: #F2F4F3; }
+
+    /* Live Header Mockups */
+    .header-sims {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid rgba(24,49,42,0.1);
+      border-bottom: 1px solid rgba(24,49,42,0.1);
+    }
+    .sim {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .sim.dark { background: #122620; color: #F2F4F3; }
+    .sim.light { background: #FFFFFF; color: #18312A; }
+    .sim-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .sim.dark .sim-box { background: rgba(242,244,243,0.1); }
+    .sim.light .sim-box { background: #E3EAE7; }
+    .sim img { width: 24px; height: 24px; object-fit: contain; }
+
+    /* Metadata + Size Check */
+    .card-meta {
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .meta-left { min-width: 0; }
+    .logo-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #C47D2C;
+    }
+    .logo-title { font-size: 16px; font-weight: 700; margin: 1px 0 2px; }
+    .logo-desc { font-size: 12.5px; color: #506660; margin: 0; }
+
+    .sizes {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .size-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10px;
+      color: #506660;
+    }
+    .pick-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #E3EAE7;
+      color: #18312A;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .pick-btn:hover { background: #18312A; color: #FFFFFF; }
+    .logo-card.picked .pick-btn { background: #C47D2C; color: #FFFFFF; }
+
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-head">
+    <div class="page-head-inner">
+      <div>
+        <h1>Logo Playground — Dune Desert + Original Concepts</h1>
+        <p>New #11–#16 matched to the Spice Storm hero palette (#162425, #E89242, #9E4315, #F6ECD9), plus original #01–#10 below.</p>
+      </div>
+      <span id="pickedStatus" style="font-size:13px;font-weight:600;color:#DCE5D5;">Click any logo to pick your favorite</span>
+    </div>
+  </header>
+
+  <section class="section-band">
+    <h2>Dune Desert Batch <span class="section-badge">New · #11–#16</span></h2>
+    <p>Previewed on light cloud (#F2F4F3) and Spice Storm dusk (#162425 → #6E2B0C). Several include subtle chopstick silhouettes ideal for hover animation.</p>
+  </section>
+  <main class="grid" id="gridDune"></main>
+
+  <section class="section-band" style="padding-top:8px;">
+    <h2>Earlier Evergreen Batch <span style="font-size:12px;font-weight:600;color:#506660;margin-left:6px;">#01–#10</span></h2>
+    <p>Original Pacific Field Guide concepts for comparison (#14 Spice Moon Chopsticks is currently live).</p>
+  </section>
+  <main class="grid" id="grid"></main>
+
+  <script>
+    const DUNE_LOGOS = [
+      { id: '11', file: '11-dune-chopsticks.svg', name: 'Dune Chopsticks Emblem', desc: 'Crossed dark chopsticks framing a glowing amber sun over terracotta dunes.' },
+      { id: '12', file: '12-chopstick-bowl-oasis.svg', name: 'Chopstick Bowl Oasis', desc: 'Dune-layered broth bowl with diagonal chopsticks lifting a golden wave of noodles.' },
+      { id: '13', file: '13-dune-oasis-badge.svg', name: 'Dune Oasis Badge', desc: 'Circular twilight badge with layered sand ridges, angled chopsticks & spice drop.' },
+      { id: '14', file: '14-spice-moon-chopsticks.svg', name: 'Spice Moon Chopsticks', desc: 'Crescent desert moon cradling an amber sun, crossed by sleek chopsticks.' },
+      { id: '15', file: '15-desert-steamer-dune.svg', name: 'Desert Steamer Dune', desc: 'Bamboo steamer & cream steam wisps echoing the Spice Storm hero above rolling dunes.' },
+      { id: '16', file: '16-twin-chopstick-pin.svg', name: 'Twin Chopstick Pin', desc: 'V-shaped chopsticks holding a glowing amber map-pin drop over a single dune wave.' }
+    ];
+
+    const LOGOS = [
+      { id: '01', file: '01-amber-noodle-pin.svg', name: 'Amber Noodle Pin', desc: 'Solid amber map pin with negative-space ramen bowl & steam cutout.' },
+      { id: '02', file: '02-boba-cup-pin.svg', name: 'Boba Cup Pin', desc: 'Evergreen map pin transformed into a boba cup with straw & pearls.' },
+      { id: '03', file: '03-chopsticks-map-star.svg', name: 'Chopsticks & Star Pin', desc: 'Crossed chopsticks over an amber pin tip and guiding star.' },
+      { id: '04', file: '04-dumpling-sun-badge.svg', name: 'Dumpling Sun Badge', desc: 'Steaming dumpling framed by evergreens and an amber sun.' },
+      { id: '05', file: '05-needle-steamer-basket.svg', name: 'Space Needle Steamer', desc: 'Space Needle saucer turned into a bamboo dumpling steamer.' },
+      { id: '06', file: '06-noodle-compass-badge.svg', name: 'Noodle Compass Badge', desc: 'Field-guide compass rose centered around a bowl of noodles.' },
+      { id: '07', file: '07-raindrop-boba-stamp.svg', name: 'Raindrop Boba Stamp', desc: 'Perforated postage stamp with a sealed boba cup & Seattle drizzle.' },
+      { id: '08', file: '08-rainier-soup-bowl.svg', name: 'Rainier Soup Bowl', desc: 'Mt. Rainier peak resting on a bowl rim with cloud chopsticks.' },
+      { id: '09', file: '09-space-needle-ramen.svg', name: 'Space Needle Ramen', desc: 'Iconic Space Needle rising out of a steaming ramen bowl.' },
+      { id: '10', file: '10-steaming-bao-crest.svg', name: 'Steaming Bao Crest', desc: 'Evergreen mountain ridge crest with a cozy steaming bao.' }
+    ];
+
+    const gridDune = document.getElementById('gridDune');
+    const grid = document.getElementById('grid');
+    const status = document.getElementById('pickedStatus');
+
+    function renderCard(l, darkClass) {
+      return `
+      <article class="logo-card" data-id="${l.id}">
+        <div class="stage-row">
+          <div class="stage light">
+            <img src="../assets/logos/${l.file}" alt="${l.name} on light" />
+            <span class="stage-tag">Light surface</span>
+          </div>
+          <div class="stage ${darkClass}">
+            <img src="../assets/logos/${l.file}" alt="${l.name} on dark" />
+            <span class="stage-tag">${darkClass === 'dune' ? 'Spice Storm dusk' : 'Dark hero'}</span>
+          </div>
+        </div>
+
+        <div class="header-sims">
+          <div class="sim dark">
+            <span class="sim-box"><img src="../assets/logos/${l.file}" alt="" /></span>
+            <span>Samuel's List</span>
+          </div>
+          <div class="sim light">
+            <span class="sim-box"><img src="../assets/logos/${l.file}" alt="" /></span>
+            <span>Samuel's List</span>
+          </div>
+        </div>
+
+        <div class="card-meta">
+          <div class="meta-left">
+            <div class="logo-num">#${l.id}</div>
+            <h2 class="logo-title">${l.name}</h2>
+            <p class="logo-desc">${l.desc}</p>
+          </div>
+          <div class="sizes">
+            <div class="size-box"><img src="../assets/logos/${l.file}" width="20" height="20" alt="" /><span>20</span></div>
+            <div class="size-box"><img src="../assets/logos/${l.file}" width="32" height="32" alt="" /><span>32</span></div>
+            <button type="button" class="pick-btn" data-pick="${l.id}">Pick #${l.id}</button>
+          </div>
+        </div>
+      </article>
+    `;
+    }
+
+    gridDune.innerHTML = DUNE_LOGOS.map(l => renderCard(l, 'dune')).join('');
+    grid.innerHTML = LOGOS.map(l => renderCard(l, 'dark')).join('');
+
+    const ALL_LOGOS = [...DUNE_LOGOS, ...LOGOS];
+    document.querySelectorAll('[data-pick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.pick;
+        const logo = ALL_LOGOS.find(l => l.id === id);
+        document.querySelectorAll('.logo-card').forEach(c => c.classList.toggle('picked', c.dataset.id === id));
+        status.textContent = `Selected: #${logo.id} — ${logo.name}`;
+        navigator.clipboard?.writeText(`#${logo.id} ${logo.name} (${logo.file})`).catch(() => {});
+      });
+    });
+  </script>
+</body>
+</html>

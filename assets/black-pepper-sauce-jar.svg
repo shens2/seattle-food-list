@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="56" viewBox="0 0 64 56" fill="none">
+  <!-- Classic steakhouse black pepper sauce jar / gravy boat -->
+  <g>
+    <!-- Back handle loop -->
+    <path d="M 44 22 C 55 20 57 34 45 36" fill="none" stroke="#18312A" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M 44 22 C 54 20.5 55.5 33 45 35" fill="none" stroke="#FFF1D7" stroke-width="1.9" stroke-linecap="round"/>
+    <!-- Cream ceramic jar body with left pouring spout -->
+    <path d="M 10 20 L 20 18 C 23 15 39 15 44 19 L 47 36 C 47.5 42 41 47 32 47 C 22 47 17 42 17 34 L 15 26 C 12 24.5 9.5 22 10 20 Z" fill="#FFF1D7" stroke="#18312A" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Subtle ceramic shadow -->
+    <path d="M 37 19.5 L 43 20 L 45.5 36 C 45.8 41 40.5 45 33 45.6 C 37 42.8 39 38.5 38.8 32 Z" fill="#DCE5D5"/>
+    <!-- Dark rich black pepper sauce peeking at the top opening -->
+    <ellipse cx="31" cy="18.2" rx="11.5" ry="3.8" fill="#241509" stroke="#18312A" stroke-width="1.5"/>
+    <path d="M 24 18 C 27 16.6 33 16.6 37 18" stroke="#633A20" stroke-width="1.3" stroke-linecap="round"/>
+    <!-- Vintage terracotta/pine label band with peppercorn dots -->
+    <path d="M 18 29 C 24 31.8 38 31.8 45.5 28.8 L 46.2 35.8 C 38.5 38.8 24.2 38.8 18.2 35.8 Z" fill="#18312A"/>
+    <circle cx="24" cy="33.8" r="1.4" fill="#E9B360"/>
+    <circle cx="32" cy="34.4" r="1.6" fill="#C47D2C"/>
+    <circle cx="40" cy="33.6" r="1.3" fill="#FFF1D7"/>
+    <!-- Crisp highlight -->
+    <path d="M 21 23 L 21.8 28.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+  </g>
+</svg>

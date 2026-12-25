@@ -1,0 +1,20 @@
+# Dependencies & builds
+node_modules/
+dist/
+build/
+.next/
+.vite/
+
+# Private raw Google exports (never commit personal location history)
+data/raw/*
+!data/raw/README.md
+
+# Local environment & OS files
+.env
+.env.local
+.env.*.local
+.vercel
+.agents/
+.DS_Store
+Thumbs.db
+*.log

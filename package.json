@@ -1,0 +1,10 @@
+{
+  "name": "samuels-seattle-list",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Curated Greater Seattle food & boba guide with local Google Places API proxy",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}

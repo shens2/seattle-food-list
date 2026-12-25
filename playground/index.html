@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<html lang="en"
+  data-preset="pnw"
+  data-type="bricolage"
+  data-layout="cards"
+  data-motion="spring"
+  data-art-anim="float"
+  data-hover="tilt"
+  data-scroll="fade-up"
+  data-click="ripple"
+  data-radius="balanced"
+  data-surface="bordered"
+  data-mode="auto"
+  data-landing="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Playground — Samuel's Seattle List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ---------- Reset & Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--studio-bg);
+      color: var(--studio-ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* ---------- Studio Chrome ---------- */
+    :root {
+      --studio-bg: #15171A;
+      --studio-panel: #1C1F24;
+      --studio-border: rgba(255,255,255,0.09);
+      --studio-ink: #F2F4F7;
+      --studio-muted: #9AA2AE;
+      --studio-chip: #272B32;
+      --studio-chip-active: #F2F4F7;
+      --studio-chip-active-ink: #111316;
+
+      /* Preview Defaults */
+      --bg: #F2F4F3;
+      --bg-subtle: #E6ECEA;
+      --card: #FFFFFF;
+      --card-hover: #FAFBFB;
+      --ink: #18312A;
+      --muted: #526862;
+      --border: rgba(24,49,42,0.14);
+      --accent: #C47D2C;
+      --accent-ink: #FFFFFF;
+      --accent-soft: rgba(196,125,44,0.14);
+      --secondary: #3A6678;
+      --secondary-soft: rgba(58,102,120,0.12);
+      --highlight: #DCE5D5;
+      --pill-bg: #E3EAE7;
+      --pill-ink: #18312A;
+      --art-bg-1: #E3ECE7;
+      --art-bg-2: #F0E3D1;
+      --art-bg-3: #D7E4E8;
+      --art-bg-4: #E2E7DC;
+      --art-stroke: #18312A;
+      --map-water: #BFD7E0;
+      --map-land: #E7ECE8;
+      --map-road: #FFFFFF;
+      --landing-bg: #18312A;
+      --landing-ink: #F2F4F3;
+      --landing-muted: rgba(242,244,243,0.78);
+      --landing-stat-bg: rgba(255,255,255,0.1);
+      --shadow-card: 0 2px 10px rgba(0,0,0,0.06);
+      --shadow-hover: 0 12px 26px rgba(0,0,0,0.12);
+      --card-border: 1px solid var(--border);
+
+      /* Radius Dial */
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --r-pill: 999px;
+
+      /* Typography */
+      --font-cjk-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-cjk-serif: "Noto Serif TC", "PMingLiU", serif;
+      --font-display: "Bricolage Grotesque", var(--font-cjk-sans);
+      --font-body: "DM Sans", var(--font-cjk-sans);
+      --display-track: -0.025em;
+      --display-weight: 800;
+
+      /* Motion */
+      --dur: 460ms;
+      --dur-fast: 220ms;
+      --ease: cubic-bezier(0.22, 1.32, 0.36, 1);
+    }
+
+    html[lang="zh-Hans"] {
+      --font-cjk-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-cjk-serif: "Noto Serif SC", "SimSun", serif;
+    }
+
+    /* ---------- 7 Theme Presets ---------- */
+    html[data-preset="pnw"] {
+      --bg: #F2F4F3; --bg-subtle: #E5ECE9; --card: #FFFFFF; --card-hover: #FCFDFC;
+      --ink: #18312A; --muted: #506660; --border: rgba(24,49,42,0.15);
+      --accent: #C47D2C; --accent-ink: #FFFFFF; --accent-soft: rgba(196,125,44,0.14);
+      --secondary: #3A6678; --secondary-soft: rgba(58,102,120,0.13);
+      --highlight: #DCE5D5; --pill-bg: #E3EAE7; --pill-ink: #18312A;
+      --art-bg-1: #E3ECE7; --art-bg-2: #F0E3D1; --art-bg-3: #D7E4E8; --art-bg-4: #E2E7DC;
+      --art-stroke: #18312A;
+      --map-water: #BFD7E0; --map-land: #E7ECE8; --map-road: #FFFFFF;
+      --landing-bg: #18312A; --landing-ink: #F2F4F3; --landing-muted: rgba(242,244,243,0.78);
+      --landing-stat-bg: rgba(255,255,255,0.09);
+    }
+
+    html[data-preset="apple"] {
+      --bg: #F5F5F7; --bg-subtle: #EBEBEF; --card: #FFFFFF; --card-hover: #FFFFFF;
+      --ink: #1D1D1F; --muted: #6E6E73; --border: rgba(0,0,0,0.08);
+      --accent: #0071E3; --accent-ink: #FFFFFF; --accent-soft: rgba(0,113,227,0.1);
+      --secondary: #34C759; --secondary-soft: rgba(52,199,89,0.12);
+      --highlight: #E8F2FC; --pill-bg: #E8E8ED; --pill-ink: #1D1D1F;
+      --art-bg-1: #EEF5FC; --art-bg-2: #F4F1EA; --art-bg-3: #EDF6F0; --art-bg-4: #F2F2F7;
+      --art-stroke: #1D1D1F;
+      --map-water: #C8E1F5; --map-land: #F2F2F5; --map-road: #FFFFFF;
+      --landing-bg: radial-gradient(circle at 75% 25%, #FFFFFF 0%, #F5F5F7 55%, #E8EBF0 100%);
+      --landing-ink: #1D1D1F; --landing-muted: #5A5A60;
+      --landing-stat-bg: rgba(255,255,255,0.78);
+    }
+
+    html[data-preset="yelp"] {
+      --bg: #F7F7F7; --bg-subtle: #EEEEEE; --card: #FFFFFF; --card-hover: #FFFFFF;
+      --ink: #2D2E2F; --muted: #68696D; --border: rgba(45,46,47,0.12);
+      --accent: #D32323; --accent-ink: #FFFFFF; --accent-soft: rgba(211,35,35,0.1);
+      --secondary: #0073BB; --secondary-soft: rgba(0,115,187,0.1);
+      --highlight: #FFE6DE; --pill-bg: #FFFFFF; --pill-ink: #2D2E2F;
+      --art-bg-1: #FDECEB; --art-bg-2: #FFF2E6; --art-bg-3: #EBF4FA; --art-bg-4: #F2F2F2;
+      --art-stroke: #2D2E2F;
+      --map-water: #C5E0F2; --map-land: #F1F2F0; --map-road: #FFFFFF;
+      --landing-bg: linear-gradient(135deg, #D32323 0%, #AF1C1C 62%, #7D1414 100%);
+      --landing-ink: #FFFFFF; --landing-muted: rgba(255,255,255,0.86);
+      --landing-stat-bg: rgba(255,255,255,0.14);
+    }
+
+    html[data-preset="spotify"] {
+      --bg: #121212; --bg-subtle: #181818; --card: #1A1A1A; --card-hover: #242424;
+      --ink: #FFFFFF; --muted: #B0B0B0; --border: rgba(255,255,255,0.1);
+      --accent: #1ED760; --accent-ink: #071A0E; --accent-soft: rgba(30,215,96,0.16);
+      --secondary: #A78BFA; --secondary-soft: rgba(167,139,250,0.16);
+      --highlight: #1ED760; --pill-bg: #2A2A2A; --pill-ink: #FFFFFF;
+      --art-bg-1: #233329; --art-bg-2: #2D2638; --art-bg-3: #1E2E35; --art-bg-4: #332B20;
+      --art-stroke: #E9FFF0;
+      --map-water: #19303B; --map-land: #22262A; --map-road: #343A40;
+      --landing-bg: linear-gradient(155deg, #1E4D36 0%, #16261E 58%, #121212 100%);
+      --landing-ink: #FFFFFF; --landing-muted: rgba(255,255,255,0.78);
+      --landing-stat-bg: rgba(255,255,255,0.08);
+    }
+
+    html[data-preset="instagram"] {
+      --bg: #FAFAFA; --bg-subtle: #F2F2F2; --card: #FFFFFF; --card-hover: #FFFFFF;
+      --ink: #161616; --muted: #6C6C6C; --border: rgba(0,0,0,0.11);
+      --accent: #E1306C; --accent-ink: #FFFFFF; --accent-soft: rgba(225,48,108,0.11);
+      --secondary: #0095F6; --secondary-soft: rgba(0,149,246,0.12);
+      --highlight: #FCAF45; --pill-bg: #EFEFEF; --pill-ink: #161616;
+      --art-bg-1: #FCE7EE; --art-bg-2: #FFF3E0; --art-bg-3: #E6F4FE; --art-bg-4: #F1ECFB;
+      --art-stroke: #1D1D1F;
+      --map-water: #D6ECFC; --map-land: #F3F3F3; --map-road: #FFFFFF;
+      --landing-bg: linear-gradient(135deg, #FFF5F8 0%, #FFFFFF 52%, #FFF7EC 100%);
+      --landing-ink: #161616; --landing-muted: #5F5F64;
+      --landing-stat-bg: rgba(255,255,255,0.85);
+    }
+
+    html[data-preset="gmaps"] {
+      --bg: #EEF3F6; --bg-subtle: #E4ECF1; --card: #FFFFFF; --card-hover: #F8FAFC;
+      --ink: #202124; --muted: #5F6368; --border: rgba(32,33,36,0.12);
+      --accent: #1A73E8; --accent-ink: #FFFFFF; --accent-soft: rgba(26,115,232,0.12);
+      --secondary: #188038; --secondary-soft: rgba(24,128,56,0.12);
+      --highlight: #F9AB00; --pill-bg: #FFFFFF; --pill-ink: #202124;
+      --art-bg-1: #E4EFFD; --art-bg-2: #E4F4EA; --art-bg-3: #FEF3D9; --art-bg-4: #FCE8E6;
+      --art-stroke: #202124;
+      --map-water: #B9D8F7; --map-land: #EDF1EC; --map-road: #FFFFFF;
+      --landing-bg: linear-gradient(145deg, #E8F1FC 0%, #FFFFFF 58%, #E7F4EC 100%);
+      --landing-ink: #202124; --landing-muted: #5F6368;
+      --landing-stat-bg: rgba(255,255,255,0.85);
+    }
+
+    html[data-preset="nightmarket"] {
+      --bg: #131B24; --bg-subtle: #18222E; --card: #1C2632; --card-hover: #233040;
+      --ink: #EDF1F0; --muted: #9DB0BE; --border: rgba(237,241,240,0.11);
+      --accent: #F0803C; --accent-ink: #19120B; --accent-soft: rgba(240,128,60,0.17);
+      --secondary: #48B89F; --secondary-soft: rgba(72,184,159,0.15);
+      --highlight: #F2C14E; --pill-bg: #253344; --pill-ink: #EDF1F0;
+      --art-bg-1: #2C2725; --art-bg-2: #1E3234; --art-bg-3: #282B3E; --art-bg-4: #312B1E;
+      --art-stroke: #F3EDE4;
+      --map-water: #152B3B; --map-land: #1E2833; --map-road: #2F3E4E;
+      --landing-bg: radial-gradient(circle at 80% 30%, #263A4D 0%, #17212C 58%, #10171F 100%);
+      --landing-ink: #EDF1F0; --landing-muted: rgba(237,241,240,0.74);
+      --landing-stat-bg: rgba(255,255,255,0.07);
+    }
+
+    /* ---------- Light / Dark Mode Override ---------- */
+    html[data-mode="dark"]:not([data-preset="spotify"]):not([data-preset="nightmarket"]) {
+      --bg: #101113; --bg-subtle: #181A1D; --card: #1C1F23; --card-hover: #24282E;
+      --ink: #F2F4F7; --muted: #9EA6B2; --border: rgba(255,255,255,0.11);
+      --pill-bg: #272B31; --pill-ink: #F2F4F7;
+      --art-bg-1: #222B30; --art-bg-2: #2D2620; --art-bg-3: #1E2C29; --art-bg-4: #282433;
+      --art-stroke: #EFF2F5;
+      --map-water: #182C36; --map-land: #212529; --map-road: #333940;
+      --landing-bg: linear-gradient(155deg, #1B2027 0%, #121519 100%);
+      --landing-ink: #F2F4F7; --landing-muted: #A4ACB8;
+      --landing-stat-bg: rgba(255,255,255,0.08);
+    }
+    html[data-mode="dark"][data-preset="yelp"] {
+      --landing-bg: linear-gradient(135deg, #9C1818 0%, #5B0F0F 65%, #1A1414 100%);
+    }
+    html[data-mode="dark"][data-preset="apple"] {
+      --accent: #2997FF; --landing-bg: radial-gradient(circle at 75% 25%, #23262C 0%, #101113 70%);
+    }
+    html[data-mode="light"][data-preset="spotify"] {
+      --bg: #F5F7F6; --bg-subtle: #EAF0EC; --card: #FFFFFF; --card-hover: #F7FAF8;
+      --ink: #121714; --muted: #526158; --border: rgba(18,23,20,0.12);
+      --pill-bg: #E7EEE9; --pill-ink: #121714;
+      --art-bg-1: #E3F6EA; --art-bg-2: #EEEAF9; --art-bg-3: #E2EFF5; --art-bg-4: #F4EFE3;
+      --art-stroke: #121714; --accent-ink: #071A0E;
+      --map-water: #C9E3EE; --map-land: #EAF0EC; --map-road: #FFFFFF;
+      --landing-bg: linear-gradient(155deg, #17A34A 0%, #0F6A32 100%);
+      --landing-ink: #FFFFFF; --landing-muted: rgba(255,255,255,0.84);
+    }
+    html[data-mode="light"][data-preset="nightmarket"] {
+      --bg: #F4F2EE; --bg-subtle: #EAE6DF; --card: #FFFFFF; --card-hover: #FCFBF9;
+      --ink: #1D2430; --muted: #5B6678; --border: rgba(29,36,48,0.13);
+      --pill-bg: #EAE5DC; --pill-ink: #1D2430;
+      --art-bg-1: #F8E8DC; --art-bg-2: #DFEFEA; --art-bg-3: #E5E8F2; --art-bg-4: #F5ECD4;
+      --art-stroke: #1D2430; --accent-ink: #FFFFFF;
+      --map-water: #C4DCE8; --map-land: #ECEAE4; --map-road: #FFFFFF;
+      --landing-bg: linear-gradient(135deg, #253344 0%, #19232F 100%);
+      --landing-ink: #EDF1F0; --landing-muted: rgba(237,241,240,0.78);
+    }
+
+    /* ---------- Typography Pairings ---------- */
+    html[data-type="bricolage"] {
+      --font-display: "Bricolage Grotesque", var(--font-cjk-sans);
+      --font-body: "DM Sans", var(--font-cjk-sans);
+      --display-track: -0.03em; --display-weight: 800;
+    }
+    html[data-type="apple"] {
+      /* SF Pro on Apple devices; Inter is the closest cross-platform match on Windows */
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", var(--font-cjk-sans);
+      --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", var(--font-cjk-sans);
+      --display-track: -0.035em; --display-weight: 700;
+    }
+    html[data-type="yelp"] {
+      /* Poppins is Yelp's closest accessible geometric-humanist display pairing */
+      --font-display: "Poppins", "Plus Jakarta Sans", var(--font-cjk-sans);
+      --font-body: "Poppins", "Inter", var(--font-cjk-sans);
+      --display-track: -0.025em; --display-weight: 800;
+    }
+    html[data-type="space"] {
+      --font-display: "Space Grotesk", var(--font-cjk-sans);
+      --font-body: "Plus Jakarta Sans", var(--font-cjk-sans);
+      --display-track: -0.025em; --display-weight: 700;
+    }
+    html[data-type="fraunces"] {
+      --font-display: "Fraunces", var(--font-cjk-serif);
+      --font-body: "Plus Jakarta Sans", var(--font-cjk-sans);
+      --display-track: -0.02em; --display-weight: 700;
+    }
+    html[data-type="syne"] {
+      --font-display: "Syne", var(--font-cjk-sans);
+      --font-body: "DM Sans", var(--font-cjk-sans);
+      --display-track: -0.035em; --display-weight: 800;
+    }
+    html[data-type="newsreader"] {
+      --font-display: "Newsreader", var(--font-cjk-serif);
+      --font-body: "Inter", var(--font-cjk-sans);
+      --display-track: -0.015em; --display-weight: 700;
+    }
+
+    /* ---------- Radius Dial ---------- */
+    html[data-radius="sharp"] { --r-sm: 2px; --r-md: 4px; --r-lg: 6px; --r-pill: 4px; }
+    html[data-radius="balanced"] { --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-pill: 999px; }
+    html[data-radius="soft"] { --r-sm: 14px; --r-md: 24px; --r-lg: 34px; --r-pill: 999px; }
+
+    /* ---------- Entrance Motion Dial ---------- */
+    html[data-motion="spring"] { --dur: 500ms; --dur-fast: 240ms; --ease: cubic-bezier(0.22, 1.32, 0.36, 1); }
+    html[data-motion="glide"] { --dur: 660ms; --dur-fast: 340ms; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    html[data-motion="blur"] { --dur: 560ms; --dur-fast: 280ms; --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+    html[data-motion="stamp"] { --dur: 175ms; --dur-fast: 115ms; --ease: cubic-bezier(0.2, 0, 0, 1); }
+    html[data-motion="instant"] { --dur: 90ms; --dur-fast: 70ms; --ease: ease-out; }
+
+    /* ---------- Surface / Depth Dial ---------- */
+    html[data-surface="bordered"] {
+      --card-border: 1px solid var(--border);
+      --shadow-card: none;
+      --shadow-hover: 0 8px 22px rgba(0,0,0,0.08);
+    }
+    html[data-surface="offset"] {
+      --card-border: 2px solid var(--ink);
+      --shadow-card: 4px 4px 0 var(--ink);
+      --shadow-hover: 8px 8px 0 var(--ink);
+    }
+    html[data-surface="elevated"] {
+      --card-border: 1px solid transparent;
+      --shadow-card: 0 6px 22px rgba(0,0,0,0.08);
+      --shadow-hover: 0 18px 40px rgba(0,0,0,0.16);
+    }
+    html[data-surface="glass"] {
+      --card-border: 1px solid var(--border);
+      --shadow-card: 0 10px 30px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.22);
+      --shadow-hover: 0 18px 42px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+
+    /* ---------- Studio Shell ---------- */
+    .studio { display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: 100vh; }
+
+    .sidebar {
+      background: var(--studio-panel);
+      border-right: 1px solid var(--studio-border);
+      padding: 18px 16px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .sidebar-head {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--studio-border);
+    }
+    .sidebar-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 3px;
+    }
+    .sidebar-sub { font-size: 12px; color: var(--studio-muted); margin: 0; line-height: 1.45; }
+
+    .ctrl-group { display: flex; flex-direction: column; gap: 6px; }
+    .ctrl-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--studio-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ctrl-divider {
+      height: 1px;
+      background: var(--studio-border);
+      margin: 2px 0;
+    }
+    .preset-grid { display: grid; grid-template-columns: 1fr; gap: 5px; }
+    .preset-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--studio-border);
+      background: rgba(255,255,255,0.02);
+      text-align: left;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .preset-btn:hover { background: rgba(255,255,255,0.06); }
+    .preset-btn.active { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.1); }
+    .swatch-stack {
+      display: flex;
+      flex-shrink: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .swatch-dot { width: 12px; height: 24px; }
+    .preset-meta { display: flex; flex-direction: column; min-width: 0; }
+    .preset-name { font-size: 12.5px; font-weight: 600; color: var(--studio-ink); }
+    .preset-ref { font-size: 11px; color: var(--studio-muted); }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .studio-chip {
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--studio-chip);
+      color: var(--studio-ink);
+      font-size: 11.5px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+    }
+    .studio-chip:hover { background: #343942; }
+    .studio-chip.active { background: var(--studio-chip-active); color: var(--studio-chip-active-ink); font-weight: 600; }
+
+    .sidebar-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--studio-border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .btn-copy, .btn-replay {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 140ms ease, opacity 140ms ease, background 140ms ease;
+    }
+    .btn-copy { background: #FFFFFF; color: #121417; }
+    .btn-copy:hover { opacity: 0.92; }
+    .btn-replay { background: var(--studio-chip); color: var(--studio-ink); border: 1px solid var(--studio-border); }
+    .btn-replay:hover { background: #343942; }
+
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--studio-panel);
+      border-bottom: 1px solid var(--studio-border);
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ---------- Live Preview Stage ---------- */
+    .stage-wrap { padding: 8px 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--studio-muted);
+      padding: 0 4px;
+    }
+    .stage-badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .stage-tag {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--studio-border);
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      color: var(--studio-ink);
+      font-size: 11.5px;
+    }
+
+    .app-frame {
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.42);
+      transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+      position: relative;
+    }
+
+    /* ---------- App Topbar ---------- */
+    .app-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 24px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: var(--r-sm);
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      transition: background var(--dur-fast) ease, border-radius var(--dur-fast) ease;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      letter-spacing: var(--display-track);
+      font-size: 17px;
+      white-space: nowrap;
+    }
+    .brand-area { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .top-jump {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: var(--r-pill);
+      transition: color var(--dur-fast) ease, background var(--dur-fast) ease;
+    }
+    .top-jump:hover { color: var(--ink); background: var(--pill-bg); }
+    html[data-landing="off"] .top-jump { display: none; }
+
+    .lang-pill {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--pill-bg);
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .lang-pill button {
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: var(--r-pill);
+      color: var(--muted);
+      transition: background var(--dur-fast) var(--ease), color var(--dur-fast) ease;
+    }
+    .lang-pill button.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+
+    /* ---------- Presentation Landing Screen ---------- */
+    .landing {
+      background: var(--landing-bg);
+      color: var(--landing-ink);
+      padding: 40px 36px 26px;
+      min-height: calc(100vh - 96px);
+      min-height: calc(100svh - 96px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      transition: background var(--dur-fast) ease;
+    }
+    html[data-landing="off"] .landing { display: none; }
+
+    .landing-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: center;
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+      flex: 1;
+    }
+    .landing-copy { display: flex; flex-direction: column; gap: 16px; }
+    .landing-copy h1 {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      letter-spacing: var(--display-track);
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.03;
+      margin: 0;
+    }
+    .landing-copy p {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--landing-muted);
+      max-width: 46ch;
+    }
+    .landing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .landing-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--r-pill);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 14px;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) ease;
+    }
+    html[data-preset="yelp"] .landing-cta {
+      background: #FFFFFF;
+      color: #D32323;
+    }
+    .landing-cta:hover { transform: translateY(-2px); opacity: 0.95; }
+
+    .landing-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .stat-tile {
+      background: var(--landing-stat-bg);
+      border: 1px solid color-mix(in srgb, var(--landing-ink) 14%, transparent);
+      backdrop-filter: blur(8px);
+      border-radius: var(--r-md);
+      padding: 14px 16px;
+      transition: transform var(--dur-fast) var(--ease);
+    }
+    .stat-tile:hover { transform: translateY(-3px); }
+    .stat-num {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--landing-muted);
+      margin-top: 3px;
+    }
+
+    .landing-art {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 900px;
+    }
+    .landing-art svg {
+      width: 100%;
+      max-width: 470px;
+      height: auto;
+      display: block;
+      transition: transform 180ms ease-out;
+      transform-origin: center;
+    }
+    .art-rain { opacity: 0.22; }
+    .art-steam { opacity: 0.55; }
+
+    /* Illustration Motion Modes */
+    html[data-art-anim="float"] .landing-art svg { animation: floatSlow 5.2s ease-in-out infinite; }
+    html[data-art-anim="float"] .art-steam { animation: steamRise 3.1s ease-in-out infinite; }
+
+    html[data-art-anim="bounce"] .landing-art svg { animation: artBounce 3.1s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite; }
+    html[data-art-anim="bounce"] .art-steam { animation: steamRise 2.4s ease-in-out infinite; }
+
+    html[data-art-anim="rain"] .art-rain { animation: rainFall 1.8s linear infinite; }
+    html[data-art-anim="rain"] .art-steam { animation: steamRise 3s ease-in-out infinite; }
+
+    html[data-art-anim="draw"] .landing-art svg path,
+    html[data-art-anim="draw"] .landing-art svg ellipse,
+    html[data-art-anim="draw"] .landing-art svg rect,
+    html[data-art-anim="draw"] .landing-art svg circle {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawStroke 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    html[data-art-anim="draw"] .landing-art.replaying svg * { animation: none; }
+    html[data-art-anim="draw"] .art-steam { animation: drawStroke 1.2s ease forwards, steamRise 3.2s ease-in-out 1.4s infinite; }
+
+    html[data-art-anim="parallax"] .art-steam { animation: steamRise 3.2s ease-in-out infinite; }
+
+    html[data-art-anim="still"] .landing-art svg,
+    html[data-art-anim="still"] .art-steam,
+    html[data-art-anim="still"] .art-rain { animation: none !important; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes artBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-12px) rotate(-1.6deg); }
+      50% { transform: translateY(0) rotate(0.6deg); }
+      75% { transform: translateY(-6px) rotate(1.2deg); }
+    }
+    @keyframes rainFall {
+      0% { transform: translate(0, -18px); opacity: 0; }
+      20% { opacity: 0.42; }
+      85% { opacity: 0.38; }
+      100% { transform: translate(-10px, 52px); opacity: 0; }
+    }
+    @keyframes drawStroke {
+      from { stroke-dashoffset: 420; opacity: 0.25; }
+      to { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes steamRise {
+      0%, 100% { transform: translateY(0); opacity: 0.42; }
+      50% { transform: translateY(-7px); opacity: 0.95; }
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin: 0 auto;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--landing-muted);
+      transition: color var(--dur-fast) ease;
+    }
+    .scroll-cue:hover { color: var(--landing-ink); }
+    .scroll-cue svg { animation: bobDown 1.8s ease-in-out infinite; }
+    @keyframes bobDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* ---------- Compact Directory Header (shown when Landing is off) ---------- */
+    .dir-header {
+      display: none;
+      padding: 24px 24px 4px;
+    }
+    html[data-landing="off"] .dir-header { display: block; }
+    .dir-header h2 {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      letter-spacing: var(--display-track);
+      font-size: clamp(24px, 3.2vw, 34px);
+      margin: 0 0 4px;
+    }
+    .dir-header p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    /* ---------- Instagram Story Strip ---------- */
+    .story-strip { display: none; gap: 14px; padding: 18px 24px 2px; overflow-x: auto; }
+    html[data-preset="instagram"] .story-strip { display: flex; }
+    .story-item {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      flex-shrink: 0; font-size: 12px; color: var(--muted);
+      transition: transform var(--dur-fast) var(--ease);
+    }
+    .story-item:hover { transform: translateY(-2px); }
+    .story-ring {
+      width: 58px; height: 58px; border-radius: 999px; padding: 2.5px;
+      background: linear-gradient(135deg, #FCAF45, #E1306C, #833AB4);
+      display: grid; place-items: center;
+    }
+    .story-inner {
+      width: 100%; height: 100%; border-radius: 999px;
+      background: var(--card); border: 2px solid var(--bg);
+      display: grid; place-items: center; color: var(--ink); font-weight: 700; font-size: 13px;
+    }
+    .story-item.active { color: var(--ink); font-weight: 700; }
+
+    /* ---------- Search & Filters ---------- */
+    .filter-area { padding: 20px 24px 8px; display: flex; flex-direction: column; gap: 12px; }
+    .search-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .search-box {
+      flex: 1 1 240px;
+      display: flex; align-items: center; gap: 9px;
+      background: var(--card);
+      border: var(--card-border);
+      border-radius: var(--r-pill);
+      padding: 9px 15px;
+      box-shadow: var(--shadow-card);
+    }
+    .search-box input {
+      border: none; background: none; outline: none; width: 100%; font-size: 14px; color: var(--ink);
+    }
+    .search-box input::placeholder { color: var(--muted); }
+    .view-switch {
+      display: inline-flex; background: var(--pill-bg);
+      border: 1px solid var(--border); border-radius: var(--r-pill); padding: 3px; gap: 2px;
+    }
+    .view-switch button {
+      padding: 6px 11px; border-radius: var(--r-pill); font-size: 12.5px; font-weight: 600; color: var(--muted);
+      transition: background var(--dur-fast) var(--ease), color var(--dur-fast) ease;
+    }
+    .view-switch button.active {
+      background: var(--card); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+
+    .chip-strip { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .filter-chip {
+      padding: 6px 13px; border-radius: var(--r-pill);
+      background: var(--pill-bg); color: var(--pill-ink);
+      border: 1px solid var(--border); font-size: 13px; font-weight: 500;
+      position: relative; overflow: hidden;
+      transition: transform var(--dur-fast) var(--ease), background var(--dur-fast) ease, color var(--dur-fast) ease;
+    }
+    .filter-chip.active { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 600; }
+    .result-count { margin-left: auto; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+
+    /* ---------- Click Feel Lab ---------- */
+    .ripple-dot {
+      position: absolute; border-radius: 50%;
+      background: rgba(255,255,255,0.42);
+      transform: scale(0);
+      animation: rippleAnim 520ms ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes rippleAnim {
+      to { transform: scale(4); opacity: 0; }
+    }
+    html[data-click="squish"] .interactive-press:active { transform: scale(0.955) !important; }
+    html[data-click="bounce"] .interactive-press:active { transform: scale(0.93) translateY(2px) !important; }
+
+    /* ---------- Places Layouts ---------- */
+    .places-shell { padding: 14px 24px 26px; }
+    .places-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .places-magazine { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .places-magazine .place-card:first-child { grid-column: span 2; display: grid; grid-template-columns: 1.05fr 1fr; }
+    .places-magazine .place-card:first-child .card-art { height: 100%; min-height: 240px; }
+    .places-magazine .place-card:first-child .card-name { font-size: 26px; }
+
+    /* List */
+    .places-list { display: flex; flex-direction: column; gap: 8px; }
+    .place-row {
+      display: grid; grid-template-columns: 52px minmax(0, 1.5fr) minmax(0, 1fr) auto auto;
+      gap: 14px; align-items: center; padding: 10px 14px;
+      background: var(--card); border: var(--card-border); border-radius: var(--r-md);
+      box-shadow: var(--shadow-card); text-align: left; width: 100%;
+      position: relative; overflow: hidden;
+      transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) ease;
+    }
+    .place-row:hover { background: var(--card-hover); }
+    .row-thumb { width: 52px; height: 52px; border-radius: var(--r-sm); display: grid; place-items: center; flex-shrink: 0; }
+    .row-thumb svg { width: 34px; height: 34px; }
+    .row-main { min-width: 0; }
+    .row-name { font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row-sub, .row-order { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row-price { font-size: 13px; font-weight: 700; padding: 4px 8px; border-radius: var(--r-sm); background: var(--pill-bg); }
+    .row-action { width: 34px; height: 34px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+    html[data-preset="spotify"] .row-action { background: var(--accent); color: var(--accent-ink); }
+
+    /* Split Map */
+    .split-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 16px; align-items: start; }
+    .split-list { display: flex; flex-direction: column; gap: 10px; }
+    .split-item {
+      display: flex; gap: 12px; align-items: center; padding: 12px;
+      background: var(--card); border: var(--card-border); border-radius: var(--r-md);
+      box-shadow: var(--shadow-card); text-align: left; width: 100%;
+      transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+    }
+    .split-item.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-card); }
+    .map-panel { background: var(--card); border: var(--card-border); border-radius: var(--r-lg); box-shadow: var(--shadow-card); overflow: hidden; position: sticky; top: 76px; }
+    .map-canvas { width: 100%; aspect-ratio: 4 / 3; background: var(--map-water); position: relative; }
+    .map-pin { position: absolute; transform: translate(-50%, -100%); transition: transform var(--dur-fast) var(--ease); display: flex; flex-direction: column; align-items: center; }
+    .map-pin-dot {
+      padding: 5px 9px; border-radius: 999px; background: var(--card); color: var(--ink);
+      border: 2px solid var(--ink); font-size: 11.5px; font-weight: 700; white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+    .map-pin.active { z-index: 5; transform: translate(-50%, -108%) scale(1.1); }
+    .map-pin.active .map-pin-dot { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .map-pin-stem { width: 2px; height: 8px; background: var(--ink); }
+    .map-pin.active .map-pin-stem { background: var(--accent); }
+    .map-selected-card { padding: 14px 16px 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+
+    /* ---------- Place Card + Hover Lab ---------- */
+    .place-card {
+      background: var(--card);
+      border: var(--card-border);
+      border-radius: var(--r-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      width: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+    }
+    html[data-surface="glass"] .place-card,
+    html[data-surface="glass"] .place-row,
+    html[data-surface="glass"] .split-item {
+      background: color-mix(in srgb, var(--card) 74%, transparent);
+      backdrop-filter: blur(14px);
+    }
+
+    /* Spotlight radial glow element (active on hover="spotlight") */
+    .spot-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 72%);
+      transition: opacity 220ms ease;
+      z-index: 1;
+    }
+    html[data-hover="spotlight"] .place-card:hover .spot-glow,
+    html[data-hover="spotlight"] .place-row:hover .spot-glow { opacity: 1; }
+
+    html[data-hover="lift"] .place-card:hover,
+    html[data-hover="lift"] .place-row:hover,
+    html[data-hover="lift"] .split-item:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+    html[data-hover="tilt"] .place-card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+    html[data-hover="spotlight"] .place-card:hover,
+    html[data-hover="spotlight"] .place-row:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-soft), var(--shadow-hover);
+    }
+    html[data-hover="zine"] .place-card:hover,
+    html[data-hover="zine"] .place-row:hover {
+      transform: translate(-4px, -4px);
+      border-color: var(--ink);
+      box-shadow: 6px 6px 0 var(--accent);
+    }
+    html[data-hover="zoom"] .place-card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+    html[data-hover="zoom"] .place-card:hover .card-art svg {
+      transform: scale(1.22) rotate(-5deg);
+    }
+    html[data-hover="quiet"] .place-card:hover,
+    html[data-hover="quiet"] .place-row:hover {
+      background: var(--card-hover);
+    }
+
+    .card-art {
+      position: relative;
+      height: 150px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .card-art svg {
+      width: 96px;
+      height: 96px;
+      transition: transform var(--dur) var(--ease);
+    }
+    html:not([data-hover="zoom"]):not([data-hover="quiet"]) .place-card:hover .card-art svg {
+      transform: scale(1.08) rotate(-3deg);
+    }
+    .kind-badge {
+      position: absolute; top: 10px; left: 10px;
+      padding: 4px 9px; border-radius: var(--r-pill);
+      background: var(--card); color: var(--ink);
+      font-size: 11.5px; font-weight: 700; border: 1px solid var(--border);
+      z-index: 2;
+    }
+    .yelp-stars {
+      display: none;
+      align-items: center;
+      gap: 2px;
+      color: #D32323;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    html[data-preset="yelp"] .yelp-stars { display: inline-flex; }
+    .save-btn {
+      position: absolute; top: 10px; right: 10px;
+      width: 30px; height: 30px; border-radius: 999px;
+      background: color-mix(in srgb, var(--card) 88%, transparent);
+      border: 1px solid var(--border); display: grid; place-items: center;
+      color: var(--muted); z-index: 2;
+      transition: transform var(--dur-fast) var(--ease), color var(--dur-fast) ease;
+    }
+    .save-btn.saved { color: var(--accent); transform: scale(1.1); }
+
+    .card-body { padding: 14px 15px 15px; display: flex; flex-direction: column; gap: 7px; flex: 1; position: relative; z-index: 2; }
+    .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .card-name { font-family: var(--font-display); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; line-height: 1.2; margin: 0; }
+    .card-price { font-size: 12.5px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+    .card-orig-name { font-size: 12px; color: var(--muted); margin-top: -4px; }
+    .card-blurb { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin: 0; }
+    .card-order { margin-top: auto; padding: 8px 10px; border-radius: var(--r-sm); background: var(--secondary-soft); color: var(--ink); font-size: 12.5px; line-height: 1.4; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+    .area-tag { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--ink); }
+
+    /* ---------- Entrance Animations ---------- */
+    @keyframes enterSpring { 0% { opacity: 0; transform: translateY(22px) scale(0.94); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes enterGlide { 0% { opacity: 0; transform: translateY(16px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes enterBlur { 0% { opacity: 0; filter: blur(10px); transform: translateY(10px); } 100% { opacity: 1; filter: blur(0); transform: translateY(0); } }
+    @keyframes enterStamp { 0% { opacity: 0; transform: scale(1.07) translate(-4px, -4px); } 100% { opacity: 1; transform: scale(1) translate(0, 0); } }
+    @keyframes enterInstant { 0% { opacity: 0.45; } 100% { opacity: 1; } }
+
+    .animate-in {
+      animation-duration: var(--dur);
+      animation-timing-function: var(--ease);
+      animation-fill-mode: both;
+    }
+    html[data-motion="spring"] .animate-in { animation-name: enterSpring; }
+    html[data-motion="glide"] .animate-in { animation-name: enterGlide; }
+    html[data-motion="blur"] .animate-in { animation-name: enterBlur; }
+    html[data-motion="stamp"] .animate-in { animation-name: enterStamp; }
+    html[data-motion="instant"] .animate-in { animation-name: enterInstant; }
+
+    /* ---------- Scroll Reveal Lab ---------- */
+    .reveal-target { transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1), transform 640ms cubic-bezier(0.22, 1, 0.36, 1), clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+    html[data-scroll="fade-up"] .reveal-target.waiting { opacity: 0; transform: translateY(30px); }
+    html[data-scroll="clip"] .reveal-target.waiting { opacity: 0.2; clip-path: inset(0 0 100% 0); }
+    html[data-scroll="scale"] .reveal-target.waiting { opacity: 0; transform: scale(0.95); }
+    html[data-scroll="none"] .reveal-target.waiting { opacity: 1; transform: none; clip-path: none; }
+
+    /* ---------- Detail Drawer ---------- */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(8,10,13,0.52);
+      backdrop-filter: blur(4px); z-index: 60; display: none; justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(440px, 100vw); height: 100%; background: var(--card); color: var(--ink);
+      border-left: 1px solid var(--border); box-shadow: -20px 0 50px rgba(0,0,0,0.3);
+      overflow-y: auto; display: flex; flex-direction: column;
+      animation: drawerSlide var(--dur) var(--ease) both;
+    }
+    @keyframes drawerSlide { 0% { transform: translateX(100%); opacity: 0.6; } 100% { transform: translateX(0); opacity: 1; } }
+    .drawer-art { height: 190px; display: grid; place-items: center; position: relative; flex-shrink: 0; }
+    .drawer-art svg { width: 120px; height: 120px; }
+    .drawer-close {
+      position: absolute; top: 14px; right: 14px; width: 36px; height: 36px;
+      border-radius: 999px; background: var(--card); border: 1px solid var(--border);
+      color: var(--ink); display: grid; place-items: center; font-weight: 700;
+    }
+    .drawer-body { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+    .drawer-title { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-track); font-size: 28px; line-height: 1.1; margin: 0; }
+    .drawer-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .drawer-pill { padding: 4px 10px; border-radius: var(--r-pill); background: var(--pill-bg); color: var(--pill-ink); font-size: 12.5px; font-weight: 600; }
+    .drawer-section h3 { font-size: 13px; font-weight: 700; margin: 0 0 6px; }
+    .drawer-section p { font-size: 14.5px; color: var(--muted); line-height: 1.55; margin: 0; }
+    .order-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .order-list li { padding: 9px 12px; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--ink); font-weight: 500; font-size: 14px; }
+    .drawer-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 16px; border-radius: var(--r-pill);
+      background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 14px;
+      text-decoration: none; position: relative; overflow: hidden;
+    }
+
+    .ref-note {
+      margin: 0 24px 22px; padding: 12px 16px; border-radius: var(--r-md);
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      font-size: 13px; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .ref-note strong { color: var(--ink); }
+
+    .toast {
+      position: fixed; bottom: 22px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #121417; color: #FFFFFF; padding: 10px 16px;
+      border-radius: 999px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      opacity: 0; pointer-events: none; z-index: 90;
+      transition: opacity 200ms ease, transform 240ms cubic-bezier(0.22, 1.32, 0.36, 1);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1120px) {
+      .places-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-wrap { grid-template-columns: 1fr; }
+      .map-panel { position: relative; top: 0; }
+    }
+    @media (max-width: 920px) {
+      .studio { grid-template-columns: 1fr; }
+      .mobile-bar { display: flex; }
+      .sidebar { display: none; position: fixed; inset: 50px 0 0 0; height: calc(100vh - 50px); z-index: 35; }
+      .sidebar.mobile-open { display: flex; }
+      .landing-grid { grid-template-columns: 1fr; }
+      .landing-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .landing-art svg { max-width: 280px; }
+      .places-magazine { grid-template-columns: 1fr; }
+      .places-magazine .place-card:first-child { grid-column: span 1; grid-template-columns: 1fr; }
+      .place-row { grid-template-columns: 46px minmax(0, 1fr) auto auto; }
+      .row-order { display: none; }
+    }
+    @media (max-width: 600px) {
+      .stage-wrap { padding: 8px; }
+      .landing { padding: 28px 16px 22px; min-height: calc(100svh - 118px); }
+      .app-topbar, .filter-area, .places-shell { padding-left: 14px; padding-right: 14px; }
+      .ref-note { margin: 0 14px 14px; }
+      .places-grid { grid-template-columns: 1fr; }
+      .brand-area, .top-jump { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-bar">
+    <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;">Samuel's Design Playground</span>
+    <button id="mobileToggle" class="studio-chip active" type="button">Controls</button>
+  </div>
+
+  <div class="studio">
+    <!-- Control Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Playground controls">
+      <div class="sidebar-head">
+        <h2 class="sidebar-title">Design Playground</h2>
+        <p class="sidebar-sub">Test landing intro, Apple/Yelp/Spotify styles, fonts, hover effects & scroll reveals live.</p>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Visual direction</span></div>
+        <div class="preset-grid" id="presetGrid"></div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Landing page intro</span></div>
+        <div class="chip-row" data-ctrl="landing">
+          <button class="studio-chip active" data-val="on" type="button">On (scroll down)</button>
+          <button class="studio-chip" data-val="off" type="button">Off (direct list)</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Light / Dark</span></div>
+        <div class="chip-row" data-ctrl="mode">
+          <button class="studio-chip active" data-val="auto" type="button">Preset default</button>
+          <button class="studio-chip" data-val="light" type="button">Light</button>
+          <button class="studio-chip" data-val="dark" type="button">Dark</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Typography (+ CJK pairing)</span></div>
+        <div class="chip-row" data-ctrl="type">
+          <button class="studio-chip active" data-val="bricolage" type="button">Bricolage</button>
+          <button class="studio-chip" data-val="apple" type="button">SF / Inter</button>
+          <button class="studio-chip" data-val="yelp" type="button">Poppins</button>
+          <button class="studio-chip" data-val="space" type="button">Space Grotesk</button>
+          <button class="studio-chip" data-val="fraunces" type="button">Fraunces</button>
+          <button class="studio-chip" data-val="syne" type="button">Syne</button>
+          <button class="studio-chip" data-val="newsreader" type="button">Newsreader</button>
+        </div>
+      </div>
+
+      <div class="ctrl-divider"></div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Entrance motion</span></div>
+        <div class="chip-row" data-ctrl="motion">
+          <button class="studio-chip active" data-val="spring" type="button">Spring</button>
+          <button class="studio-chip" data-val="glide" type="button">Glide</button>
+          <button class="studio-chip" data-val="blur" type="button">Blur-in</button>
+          <button class="studio-chip" data-val="stamp" type="button">Stamp</button>
+          <button class="studio-chip" data-val="instant" type="button">Instant</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Hover effect (try moving mouse!)</span></div>
+        <div class="chip-row" data-ctrl="hover">
+          <button class="studio-chip active" data-val="tilt" type="button">3D Tilt</button>
+          <button class="studio-chip" data-val="spotlight" type="button">Spotlight</button>
+          <button class="studio-chip" data-val="lift" type="button">Lift</button>
+          <button class="studio-chip" data-val="zine" type="button">Zine pop</button>
+          <button class="studio-chip" data-val="zoom" type="button">Art zoom</button>
+          <button class="studio-chip" data-val="quiet" type="button">Quiet</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Scroll reveal</span></div>
+        <div class="chip-row" data-ctrl="scroll">
+          <button class="studio-chip active" data-val="fade-up" type="button">Fade up</button>
+          <button class="studio-chip" data-val="clip" type="button">Clip wipe</button>
+          <button class="studio-chip" data-val="scale" type="button">Scale settle</button>
+          <button class="studio-chip" data-val="none" type="button">Off</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Illustration motion</span></div>
+        <div class="chip-row" data-ctrl="artAnim">
+          <button class="studio-chip active" data-val="float" type="button">Float</button>
+          <button class="studio-chip" data-val="parallax" type="button">Parallax</button>
+          <button class="studio-chip" data-val="draw" type="button">Line draw</button>
+          <button class="studio-chip" data-val="bounce" type="button">Playful bob</button>
+          <button class="studio-chip" data-val="rain" type="button">Rain & steam</button>
+          <button class="studio-chip" data-val="still" type="button">Still</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Click / button feel</span></div>
+        <div class="chip-row" data-ctrl="click">
+          <button class="studio-chip active" data-val="ripple" type="button">Ripple</button>
+          <button class="studio-chip" data-val="squish" type="button">Squish</button>
+          <button class="studio-chip" data-val="bounce" type="button">Bounce</button>
+        </div>
+      </div>
+
+      <div class="ctrl-divider"></div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Corners</span></div>
+        <div class="chip-row" data-ctrl="radius">
+          <button class="studio-chip" data-val="sharp" type="button">Sharp</button>
+          <button class="studio-chip active" data-val="balanced" type="button">Balanced</button>
+          <button class="studio-chip" data-val="soft" type="button">Soft</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Card depth</span></div>
+        <div class="chip-row" data-ctrl="surface">
+          <button class="studio-chip active" data-val="bordered" type="button">Bordered</button>
+          <button class="studio-chip" data-val="offset" type="button">Zine offset</button>
+          <button class="studio-chip" data-val="elevated" type="button">Soft float</button>
+          <button class="studio-chip" data-val="glass" type="button">Glass</button>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="btn-replay" id="replayBtn" type="button">Replay animations & counters</button>
+        <button class="btn-copy" id="copyBtn" type="button">Copy my picks</button>
+      </div>
+    </aside>
+
+    <!-- Live App Stage -->
+    <main class="stage-wrap">
+      <div class="stage-bar">
+        <div class="stage-badges" id="stageBadges"></div>
+        <span>Placeholder spots while Google Takeout exports</span>
+      </div>
+
+      <div class="app-frame" id="appFrame">
+        <header class="app-topbar">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12h16"/>
+                <path d="M6 12c0 4.4 2.7 7 6 7s6-2.6 6-7"/>
+                <path d="M9 4l1.5 5"/>
+                <path d="M14.5 4L13 9"/>
+              </svg>
+            </div>
+            <span class="brand-title" id="uiBrand">Samuel's Seattle List</span>
+            <span class="brand-area" id="uiRegion">Greater Seattle</span>
+          </div>
+          <div class="topbar-right">
+            <button type="button" class="top-jump interactive-press" id="topJumpBtn">Jump to list</button>
+            <div class="lang-pill" role="group" aria-label="Language switcher">
+              <button type="button" data-lang="en" class="active">EN</button>
+              <button type="button" data-lang="zh-TW">繁體</button>
+              <button type="button" data-lang="zh-CN">简体</button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Presentation-style Landing Cover -->
+        <section class="landing" id="landingSection" aria-label="Introduction">
+          <div class="landing-grid">
+            <div class="landing-copy animate-in">
+              <h1 id="uiHeroTitle">Greater Seattle eats & boba, curated by Samuel.</h1>
+              <p id="uiHeroSub">Every ramen bowl, dumpling house, and tea shop worth the drive across Seattle, Bellevue, and Redmond — with honest blurbs, what to order, and Google Maps links.</p>
+              <div class="landing-actions">
+                <button type="button" class="landing-cta interactive-press" id="landingCta">
+                  <span id="uiLandingCta">Explore the list</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14"/>
+                    <path d="M19 12l-7 7-7-7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="landing-art animate-in" id="landingArt" style="animation-delay:120ms" aria-hidden="true">
+              <svg id="landingSvg" viewBox="0 0 380 260" fill="none">
+                <!-- Distant Mt. Rainier silhouette -->
+                <path d="M16 210L110 118L148 150L188 106L268 188L318 156L366 210H16Z" fill="currentColor" opacity="0.08"/>
+                <path d="M168 127L188 106L209 128L194 123L184 131L176 124L168 127Z" fill="currentColor" opacity="0.18"/>
+                <!-- Space Needle -->
+                <path d="M90 210L100 105M118 210L108 105" stroke="currentColor" stroke-width="2.4" opacity="0.55"/>
+                <path d="M94 150H114M96 175H112" stroke="currentColor" stroke-width="2" opacity="0.45"/>
+                <ellipse cx="104" cy="96" rx="28" ry="8" fill="currentColor" opacity="0.2" stroke="currentColor" stroke-width="2.3"/>
+                <path d="M104 88V48" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                <!-- Soft rain strokes (animated in Rain mode) -->
+                <g class="art-rain">
+                  <path d="M48 48L42 66M146 28L140 46M242 28L236 44M292 40L286 58M338 56L332 74" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <g class="art-rain" style="animation-delay:.9s">
+                  <path d="M76 22L70 40M190 18L184 36M266 54L260 72M318 24L312 42M30 82L24 100" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </g>
+                <!-- Ground rule -->
+                <rect x="26" y="210" width="328" height="5" rx="2.5" fill="currentColor" opacity="0.22"/>
+                <!-- Hero Ramen Bowl -->
+                <path d="M150 156H258C258 189 235 210 204 210C173 210 150 189 150 156Z" fill="var(--accent)" stroke="currentColor" stroke-width="3"/>
+                <path d="M142 156H266" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <path d="M174 134C174 122 183 118 180 106" class="art-steam" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M204 130C204 116 214 110 210 96" class="art-steam" style="animation-delay:.5s" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M234 135C234 124 242 120 239 109" class="art-steam" style="animation-delay:1s" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M170 144L254 118" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M174 152L260 130" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+                <!-- Boba Cup -->
+                <path d="M278 134H324L317 210H285L278 134Z" fill="currentColor" opacity="0.14" stroke="currentColor" stroke-width="2.8"/>
+                <path d="M274 134H328" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <path d="M306 94L297 186" stroke="var(--accent)" stroke-width="6.5" stroke-linecap="round"/>
+                <circle cx="294" cy="196" r="4.6" fill="currentColor"/>
+                <circle cx="305" cy="198" r="4.6" fill="currentColor"/>
+                <circle cx="300" cy="186" r="4" fill="currentColor"/>
+                <circle cx="311" cy="188" r="3.6" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="landing-stats animate-in" style="animation-delay:180ms" id="landingStats"></div>
+
+          <button type="button" class="scroll-cue" id="scrollCueBtn">
+            <span id="uiScrollLabel">Scroll to browse</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+        </section>
+
+        <!-- Main Directory Anchor -->
+        <div id="directoryStart" class="reveal-target">
+          <div class="dir-header">
+            <h2 id="uiDirTitle">Food & Boba worth the drive.</h2>
+            <p id="uiDirSub">Placeholder sample data — 8 Greater Seattle spots.</p>
+          </div>
+
+          <!-- Instagram Story Strip -->
+          <div class="story-strip" id="storyStrip" aria-label="Areas"></div>
+
+          <!-- Search + Filters -->
+          <section class="filter-area">
+            <div class="search-row">
+              <label class="search-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="M20 20l-3.5-3.5"/>
+                </svg>
+                <input id="searchInput" type="search" placeholder="Search food, boba, or neighborhood..." />
+              </label>
+              <div class="view-switch" id="viewSwitch" role="group" aria-label="View layout">
+                <button type="button" data-val="cards" class="active">Cards</button>
+                <button type="button" data-val="list">List</button>
+                <button type="button" data-val="magazine">Mag</button>
+                <button type="button" data-val="split">Map</button>
+              </div>
+            </div>
+            <div class="chip-strip" id="categoryChips"></div>
+          </section>
+
+          <!-- Main Places View -->
+          <section class="places-shell" id="placesShell"></section>
+
+          <!-- Preset Reference Note -->
+          <div class="ref-note" id="refNote"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Detail Sheet Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer" id="drawerContent"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ---------- Presets ---------- */
+    const PRESETS = [
+      {
+        id: 'pnw',
+        name: 'Pacific Field Guide',
+        ref: 'Original Seattle pocket zine',
+        swatches: ['#F2F4F3', '#18312A', '#C47D2C'],
+        note: 'Overcast cloud paper, evergreen pine ink, warm boba amber — cozy tactile guide vibe.',
+        suggestedType: 'bricolage',
+        suggestedLayout: 'cards',
+        suggestedMotion: 'stamp',
+        suggestedHover: 'zine',
+        suggestedSurface: 'offset'
+      },
+      {
+        id: 'apple',
+        name: 'Apple Guides',
+        ref: 'Apple Maps / Keynote · SF Pro / Inter',
+        swatches: ['#F5F5F7', '#1D1D1F', '#0071E3'],
+        note: 'Crisp porcelain canvas, ultra-quiet glass surfaces, soft elevation, and tight SF Pro / Inter typography.',
+        suggestedType: 'apple',
+        suggestedLayout: 'cards',
+        suggestedMotion: 'blur',
+        suggestedHover: 'tilt',
+        suggestedSurface: 'elevated'
+      },
+      {
+        id: 'yelp',
+        name: 'Yelp Local',
+        ref: 'Yelp · Poppins geometric sans',
+        swatches: ['#FFFFFF', '#D32323', '#2D2E2F'],
+        note: 'High-trust food review energy with Yelp red accents, bold Poppins headings, rating indicators, and crisp scanning.',
+        suggestedType: 'yelp',
+        suggestedLayout: 'list',
+        suggestedMotion: 'spring',
+        suggestedHover: 'lift',
+        suggestedSurface: 'bordered'
+      },
+      {
+        id: 'spotify',
+        name: 'Spotify Crate',
+        ref: 'Spotify · Space Grotesk',
+        swatches: ['#121212', '#1ED760', '#282828'],
+        note: 'Dark listening-room stage where restaurants feel like saved tracks in a playlist. Emerald action buttons.',
+        suggestedType: 'space',
+        suggestedLayout: 'list',
+        suggestedMotion: 'spring',
+        suggestedHover: 'spotlight',
+        suggestedSurface: 'elevated'
+      },
+      {
+        id: 'instagram',
+        name: 'Instagram Journal',
+        ref: 'Instagram · DM Sans / Plus Jakarta',
+        swatches: ['#FAFAFA', '#E1306C', '#0095F6'],
+        note: 'Visual-first feed with neighborhood story rings up top, hairline borders, and bookmark hearts.',
+        suggestedType: 'bricolage',
+        suggestedLayout: 'cards',
+        suggestedMotion: 'spring',
+        suggestedHover: 'zoom',
+        suggestedSurface: 'bordered'
+      },
+      {
+        id: 'gmaps',
+        name: 'Google Maps Sheet',
+        ref: 'Google Maps · Inter / Sans',
+        swatches: ['#EEF3F6', '#1A73E8', '#188038'],
+        note: 'Utility-first layout with floating rounded search bar, crisp pills, and an interactive Seattle + Eastside pin map.',
+        suggestedType: 'apple',
+        suggestedLayout: 'split',
+        suggestedMotion: 'instant',
+        suggestedHover: 'lift',
+        suggestedSurface: 'elevated'
+      },
+      {
+        id: 'nightmarket',
+        name: 'Rainy Night Market',
+        ref: 'Original Seattle Dusk',
+        swatches: ['#131B24', '#F0803C', '#48B89F'],
+        note: 'Stepping out of Seattle drizzle into a glowing ramen bar or late-night boba shop. Warm tangerine on wet slate.',
+        suggestedType: 'fraunces',
+        suggestedLayout: 'cards',
+        suggestedMotion: 'glide',
+        suggestedHover: 'spotlight',
+        suggestedSurface: 'glass'
+      }
+    ];
+
+    /* ---------- UI Dictionary ---------- */
+    const I18N = {
+      en: {
+        brand: "Samuel's Seattle List",
+        region: 'Greater Seattle',
+        jump: 'Jump to list',
+        heroTitle: 'Greater Seattle eats & boba, curated by Samuel.',
+        heroSub: 'Every ramen bowl, dumpling house, and tea shop worth the drive across Seattle, Bellevue, and Redmond — with honest blurbs, what to order, and Google Maps links.',
+        landingCta: 'Explore the list',
+        scrollLabel: 'Scroll to browse',
+        dirTitle: 'Food & Boba worth the drive.',
+        dirSub: 'Placeholder sample data — 8 Greater Seattle spots.',
+        stats: [
+          { num: 8, suffix: '', label: 'Placeholder spots' },
+          { num: 6, suffix: '', label: 'Neighborhoods' },
+          { num: 70, suffix: '+', label: 'Total visits (sample)' },
+          { num: 3, suffix: '', label: 'Languages' }
+        ],
+        searchPlaceholder: 'Search food, boba, or neighborhood...',
+        views: { cards: 'Cards', list: 'List', magazine: 'Mag', split: 'Map' },
+        cats: { all: 'All', food: 'Food', boba: 'Boba', dumplings: 'Dumplings', noodles: 'Noodles', seafood: 'Seafood' },
+        orderLabel: 'What to order',
+        tipsLabel: 'Good to know',
+        visitsSuffix: 'visits',
+        openMaps: 'Open in Google Maps',
+        showing: (n) => `${n} spot${n === 1 ? '' : 's'}`,
+        kindFood: 'Food',
+        kindBoba: 'Boba',
+        savedToast: 'Saved to your shortlist',
+        removedToast: 'Removed from shortlist',
+        copiedToast: 'Design picks copied to clipboard',
+        replayToast: 'Replayed animations & counters',
+        noResults: 'No matching spots. Try clearing a filter.'
+      },
+      'zh-TW': {
+        brand: 'Samuel 的西雅圖清單',
+        region: '大西雅圖地區',
+        jump: '前往清單',
+        heroTitle: '大西雅圖值得專程吃的美食與珍奶。',
+        heroSub: '整理西雅圖、Bellevue、Redmond 一帶的愛店，附上真實心得、必點清單與 Google Maps 直達連結。',
+        landingCta: '開始探索清單',
+        scrollLabel: '向下滑動瀏覽',
+        dirTitle: '值得專程去吃的美食與珍奶。',
+        dirSub: '預覽範例資料 — 8 間大西雅圖店家。',
+        stats: [
+          { num: 8, suffix: '', label: '範例店家' },
+          { num: 6, suffix: '', label: '涵蓋區域' },
+          { num: 70, suffix: '+', label: '累計造訪（範例）' },
+          { num: 3, suffix: '', label: '支援語言' }
+        ],
+        searchPlaceholder: '搜尋美食、手搖飲或區域...',
+        views: { cards: '卡片', list: '列表', magazine: '雜誌', split: '地圖' },
+        cats: { all: '全部', food: '美食', boba: '手搖飲', dumplings: '餃子點心', noodles: '麵食', seafood: '海鮮' },
+        orderLabel: '必點推薦',
+        tipsLabel: '實用提醒',
+        visitsSuffix: '次造訪',
+        openMaps: '在 Google Maps 開啟',
+        showing: (n) => `共 ${n} 間`,
+        kindFood: '美食',
+        kindBoba: '手搖飲',
+        savedToast: '已加入收藏',
+        removedToast: '已取消收藏',
+        copiedToast: '已複製你的設計偏好',
+        replayToast: '已重播動畫與數字',
+        noResults: '沒有符合條件的店家，試著調整篩選。'
+      },
+      'zh-CN': {
+        brand: 'Samuel 的西雅图清单',
+        region: '大西雅图地区',
+        jump: '跳到清单',
+        heroTitle: '大西雅图值得专程吃的美食与奶茶。',
+        heroSub: '整理西雅图、Bellevue、Redmond 一带的爱店，附上真实评价、必点菜品与 Google Maps 直达链接。',
+        landingCta: '开始探索清单',
+        scrollLabel: '向下滚动浏览',
+        dirTitle: '值得专程去吃的美食与奶茶。',
+        dirSub: '预览示例数据 — 8 家大西雅图门店。',
+        stats: [
+          { num: 8, suffix: '', label: '示例门店' },
+          { num: 6, suffix: '', label: '覆盖区域' },
+          { num: 70, suffix: '+', label: '累计打卡（示例）' },
+          { num: 3, suffix: '', label: '支持语言' }
+        ],
+        searchPlaceholder: '搜索美食、奶茶或区域...',
+        views: { cards: '卡片', list: '列表', magazine: '杂志', split: '地图' },
+        cats: { all: '全部', food: '美食', boba: '奶茶', dumplings: '饺子点心', noodles: '面食', seafood: '海鲜' },
+        orderLabel: '必点推荐',
+        tipsLabel: '实用提醒',
+        visitsSuffix: '次打卡',
+        openMaps: '在 Google Maps 打开',
+        showing: (n) => `共 ${n} 家`,
+        kindFood: '美食',
+        kindBoba: '奶茶',
+        savedToast: '已加入收藏',
+        removedToast: '已取消收藏',
+        copiedToast: '已复制你的设计偏好',
+        replayToast: '已重播动画与数字',
+        noResults: '没有符合条件的门店，试试调整筛选。'
+      }
+    };
+
+    /* ---------- Placeholder Places ---------- */
+    const PLACES = [
+      {
+        id: 'ramen-danbo', kind: 'food', tags: ['food', 'noodles'], art: 'ramen', artBg: 'var(--art-bg-1)',
+        price: '$$', rating: 4.6, visits: 9, mapX: 46, mapY: 46, originalName: 'Ramen Danbo',
+        area: { en: 'Capitol Hill', 'zh-TW': 'Capitol Hill 國會山', 'zh-CN': 'Capitol Hill 国会山' },
+        name: { en: 'Ramen Danbo', 'zh-TW': '暖暮拉麵 Danbo', 'zh-CN': '暖暮拉面 Danbo' },
+        blurb: {
+          en: 'Rich Fukuoka-style tonkotsu that actually hits the spot on a rainy Seattle night. Customize the broth thickness and spice.',
+          'zh-TW': '西雅圖下雨夜最對味的福岡豚骨拉麵，湯頭濃淡與辣度都能客製化。',
+          'zh-CN': '西雅图下雨天最对味的福冈豚骨拉面，汤头浓淡与辣度都能自由调整。'
+        },
+        order: {
+          en: ['Rekka Spicy Ramen (thick broth)', 'Soft-boiled egg extra', 'Crispy gyoza'],
+          'zh-TW': ['烈火辣味拉麵（濃湯）', '加點溏心蛋', '酥脆煎餃'],
+          'zh-CN': ['烈火辣味拉面（浓汤）', '加点溏心蛋', '酥脆煎饺']
+        },
+        tips: {
+          en: 'Lines move fast solo; go slightly before 5:30 PM on weekends to skip the wait.',
+          'zh-TW': '單人座位翻桌很快，週末建議 5:30 前到比較不用排。',
+          'zh-CN': '单人座位翻台快，周末建议 5:30 前到减少排队。'
+        },
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ramen+Danbo+Capitol+Hill+Seattle'
+      },
+      {
+        id: 'tp-tea', kind: 'boba', tags: ['boba'], art: 'boba', artBg: 'var(--art-bg-2)',
+        price: '$', rating: 4.7, visits: 14, mapX: 76, mapY: 50, originalName: 'TP Tea',
+        area: { en: 'Bellevue', 'zh-TW': 'Bellevue 貝爾維尤', 'zh-CN': 'Bellevue 贝尔维尤' },
+        name: { en: 'TP Tea', 'zh-TW': '茶湯會 TP Tea', 'zh-CN': '茶汤会 TP Tea' },
+        blurb: {
+          en: 'Consistent Taiwanese tea base that actually tastes like roasted oolong instead of pure sugar.',
+          'zh-TW': '茶香非常紮實的台灣手搖飲，喝起來是真茶味不會死甜。',
+          'zh-CN': '茶香非常扎实的台式奶茶，不会只喝到糖味。'
+        },
+        order: {
+          en: ['Tieguanyin Tea Latte (30% sweet)', 'QQ Noodle Tea', 'Wintermelon Lemon'],
+          'zh-TW': ['鐵觀音拿鐵（三分糖）', '珍珠紅豆鮮奶', '冬瓜檸檬'],
+          'zh-CN': ['铁观音拿铁（三分糖）', '珍珠红豆鲜奶', '冬瓜柠檬']
+        },
+        tips: {
+          en: 'Great post-dinner stop around Downtown Bellevue. Easy parking structure nearby.',
+          'zh-TW': 'Bellevue 市中心晚餐後順路買一杯超讚，附近停車場方便。',
+          'zh-CN': 'Bellevue 市中心晚饭后顺路买一杯很合适，附近好停车。'
+        },
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=TP+Tea+Bellevue+WA'
+      },
+      {
+        id: 'dough-zone', kind: 'food', tags: ['food', 'dumplings'], art: 'dumpling', artBg: 'var(--art-bg-3)',
+        price: '$$', rating: 4.5, visits: 11, mapX: 40, mapY: 62, originalName: 'Dough Zone Dumpling House',
+        area: { en: 'International District', 'zh-TW': '中國城 ID', 'zh-CN': '国际区 ID' },
+        name: { en: 'Dough Zone', 'zh-TW': '面貼麵 Dough Zone', 'zh-CN': 'Dough Zone 面贴面' },
+        blurb: {
+          en: 'Seattle-born comfort dumplings that balance price, speed, and crispy Q-bao bottoms. Ideal for groups.',
+          'zh-TW': '西雅圖起家的平價小籠包與水煎包，出餐快、適合朋友聚餐。',
+          'zh-CN': '西雅图本土起家的性价比小笼包和水煎包，出餐快，适合聚餐。'
+        },
+        order: {
+          en: ['Crispy Pork Q-Bao', 'Dan Dan Noodles', 'Sweet & Sour Green Beans'],
+          'zh-TW': ['脆底鮮肉水煎包', '擔擔麵', '酸甜四季豆'],
+          'zh-CN': ['脆底鲜肉水煎包', '担担面', '酸甜四季豆']
+        },
+        tips: {
+          en: 'Join the waitlist online before driving over on Friday nights.',
+          'zh-TW': '週五晚上建議先在線上抽號碼牌再出發。',
+          'zh-CN': '周五晚上建议提前在线上取号再出发。'
+        },
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Dough+Zone+International+District+Seattle'
+      },
+      {
+        id: 'heytea', kind: 'boba', tags: ['boba'], art: 'tea', artBg: 'var(--art-bg-4)',
+        price: '$$', rating: 4.4, visits: 6, mapX: 35, mapY: 48, originalName: 'HEYTEA',
+        area: { en: 'Downtown Seattle', 'zh-TW': '西雅圖市中心', 'zh-CN': '西雅图市中心' },
+        name: { en: 'HEYTEA', 'zh-TW': '喜茶 HEYTEA', 'zh-CN': '喜茶 HEYTEA' },
+        blurb: {
+          en: 'Fruit-forward cheese-foam teas and super crisp grape slushies when you want something refreshing.',
+          'zh-TW': '水果茶跟芝士奶蓋表現亮眼，想喝清爽系手搖飲時的第一選擇。',
+          'zh-CN': '果茶和芝士奶盖都很能打，想喝清爽果茶时的首选。'
+        },
+        order: {
+          en: ['Cloud Coconut Blue', 'Succulent Grape', 'Supreme Brown Sugar Bobo'],
+          'zh-TW': ['生打椰椰芒', '多肉葡萄', '烤黑糖波波牛乳'],
+          'zh-CN': ['椰椰芒芒', '多肉葡萄', '烤黑糖波波牛乳']
+        },
+        tips: {
+          en: 'Mobile order ahead if you are walking around Pike Place on a sunny afternoon.',
+          'zh-TW': '晴天去派克市場附近建議先手機點單省去排隊。',
+          'zh-CN': '晴天逛派克市场附近建议先手机下单。'
+        },
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=HEYTEA+Seattle'
+      },
+      {
+        id: 'pike-chowder', kind: 'food', tags: ['food', 'seafood'], art: 'chowder', artBg: 'var(--art-bg-2)',
+        price: '$$', rating: 4.5, visits: 5, mapX: 30, mapY: 51, originalName: 'Pike Place Chowder',
+        area: { en: 'Pike Place', 'zh-TW': '派克市場', 'zh-CN': '派克市场' },
+        name: { en: 'Pike Place Chowder', 'zh-TW': '派克市場蛤蜊濃湯', 'zh-CN': '派克市场蛤蜊浓汤' },
+        blurb: {
+          en: 'Yes, it is famous with tourists — and yes, the smoked salmon chowder in a warm sourdough bowl is still genuinely great.',
+          'zh-TW': '雖然是觀光客名店，但酸種麵包碗裝煙燻鮭魚濃湯真的名不虛傳。',
+          'zh-CN': '虽然游客很多，但酸面包碗装烟熏三文鱼浓汤依然非常值得打卡。'
+        },
+        order: {
+          en: ['4-Soup Sampler', 'New England Clam Chowder bread bowl', 'Lobster Roll'],
+          'zh-TW': ['四款濃湯試喝組合', '新英格蘭蛤蜊濃湯麵包碗', '龍蝦堡'],
+          'zh-CN': ['四款浓汤拼盘', '新英格兰蛤蜊浓汤面包碗', '龙虾卷']
+        },
+        tips: {
+          en: 'The Pacific Place location usually has a much shorter line than Post Alley.',
+          'zh-TW': 'Pacific Place 分店通常比市場本舖排隊短很多。',
+          'zh-CN': 'Pacific Place 分店通常比老店排队短很多。'
+        },
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Pike+Place+Chowder+Seattle'
+      },
+      {
+        id: 'szechuan-noodle', kind: 'food', tags: ['food', 'noodles'], art: 'spicy', artBg: 'var(--art-bg-1)',
+        price: '$', rating: 4.6, visits: 7, mapX: 43, mapY: 66, originalName: 'Szechuan Noodle Bowl',
+        area: { en: 'International District', 'zh-TW': '中國城 ID', 'zh-CN': '国际区 ID' },
+        name: { en: 'Szechuan Noodle Bowl', 'zh-TW': '四川小麵館', 'zh-CN': '四川面馆' },
+        blurb: {
+          en: 'No-frills cash-friendly energy, big aromatic chili oil bowls, and huge comforting portions under $16.',
+          'zh-TW': '樸實無華但辣油超香的老字號，份量實在又親民。',
+          'zh-CN': '低调但红油巨香的老店，分量实在性价比极高。'
+        },
+        order: {
+          en: ['Beef Noodle Soup (spicy)', 'Chongqing Wontons', 'Cold Mung Bean Jelly'],
+          'zh-TW': ['紅燒牛肉麵（加辣）', '紅油抄手', '川北涼粉'],
+          'zh-CN': ['红烧牛肉面（加辣）', '红油抄手', '川北凉粉']
+        },
+        tips: {
+          en: 'Street parking is tricky during lunch; light rail to ID station drops you close.',
+          'zh-TW': '午餐時間不好找路邊車位，搭輕軌到 ID 站走過去最快。',
+          'zh-CN': '午饭时间路边不好停车，坐轻轨到 ID 站最省心。'
+        },
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Szechuan+Noodle+Bowl+Seattle'
+      },
+      {
+        id: 'din-tai-fung', kind: 'food', tags: ['food', 'dumplings'], art: 'dumpling', artBg: 'var(--art-bg-3)',
+        price: '$$$', rating: 4.7, visits: 8, mapX: 73, mapY: 44, originalName: 'Din Tai Fung',
+        area: { en: 'Bellevue Square', 'zh-TW': 'Bellevue 廣場', 'zh-CN': 'Bellevue 广场' },
+        name: { en: 'Din Tai Fung', 'zh-TW': '鼎泰豐', 'zh-CN': '鼎泰丰' },
+        blurb: {
+          en: 'The safest bet when family or friends visit from out of town. Impeccable soup dumplings and cold appetizers.',
+          'zh-TW': '帶家人或外地朋友吃飯最不會踩雷的選擇，小籠包跟小菜水準極穩。',
+          'zh-CN': '带家人或外地朋友来最稳的选择，小笼包和凉菜水准在线。'
+        },
+        order: {
+          en: ['Kurobuta Pork XLB', 'Cucumber Salad', 'Shrimp & Pork Spicy Wontons'],
+          'zh-TW': ['黑豬肉小籠包', '涼拌小黃瓜', '紅油抄手（蝦肉）'],
+          'zh-CN': ['黑猪肉小笼包', '凉拌黄瓜', '红油抄手（鲜虾）']
+        },
+        tips: {
+          en: 'Book weeks ahead for weekend dinner, or walk in right at opening.',
+          'zh-TW': '週末晚餐建議提早訂位，或是一開門就去排現場。',
+          'zh-CN': '周末晚餐建议提前订位，或者刚开门就去拿号。'
+        },
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Din+Tai+Fung+Bellevue+Square'
+      },
+      {
+        id: 'redmond-boba', kind: 'boba', tags: ['boba'], art: 'boba', artBg: 'var(--art-bg-4)',
+        price: '$', rating: 4.5, visits: 10, mapX: 86, mapY: 32, originalName: 'Sample Eastside Boba',
+        area: { en: 'Redmond', 'zh-TW': 'Redmond 雷德蒙德', 'zh-CN': 'Redmond 雷德蒙德' },
+        name: { en: 'Eastside Floral Tea', 'zh-TW': '東區花香奶茶（範例）', 'zh-CN': '东区花香奶茶（示例）' },
+        blurb: {
+          en: 'Placeholder for your favorite Redmond jasmine milk tea stop — fragrant floral notes with silky fresh milk.',
+          'zh-TW': 'Redmond 區茉莉奶綠範例店位，之後換成你 Google Takeout 匯出的愛店。',
+          'zh-CN': 'Redmond 区茉莉奶绿示例店位，之后会替换成你从 Google Takeout 导出的爱店。'
+        },
+        order: {
+          en: ['Jasmine Milk Tea (less ice)', 'Osmanthus Oolong', 'Oat Milk Matcha'],
+          'zh-TW': ['茉莉花香鮮奶茶（少冰）', '桂花烏龍', '燕麥奶抹茶'],
+          'zh-CN': ['茉莉花香鲜奶茶（少冰）', '桂花乌龙', '燕麦奶抹茶']
+        },
+        tips: {
+          en: 'Placeholder entry — ready to swap once your Takeout export finishes.',
+          'zh-TW': '範例資料，等你的 Takeout 匯出完成就會替換。',
+          'zh-CN': '示例数据，等你的 Takeout 导出完成后即可替换。'
+        },
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=boba+tea+Redmond+WA'
+      }
+    ];
+
+    function getArtSvg(type) {
+      const svgs = {
+        ramen: `<svg viewBox="0 0 100 100" fill="none" stroke="var(--art-stroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 52h68c0 20-14 34-34 34S16 72 16 52Z" fill="var(--accent)"/>
+          <path d="M12 52h76" />
+          <path d="M32 34c0-7 6-9 4-16M50 32c0-8 7-11 4-18M68 35c0-7 5-9 4-15" stroke-width="2.3" opacity="0.72"/>
+          <path d="M26 44l54-14M28 50l54-10" stroke-width="3"/>
+          <circle cx="38" cy="64" r="6" fill="var(--card)"/>
+          <circle cx="38" cy="64" r="2.6" fill="var(--highlight)" stroke="none"/>
+          <path d="M54 66c5-5 11-5 16 0" stroke="var(--card)"/>
+        </svg>`,
+        boba: `<svg viewBox="0 0 100 100" fill="none" stroke="var(--art-stroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M54 14l-7 56" stroke="var(--accent)" stroke-width="6.5"/>
+          <path d="M29 33h42l-5 52H34L29 33Z" fill="var(--card)"/>
+          <path d="M32 54h36l-3 31H35L32 54Z" fill="var(--accent)" opacity="0.88"/>
+          <path d="M25 33h50" stroke-width="3"/>
+          <path d="M34 33c0-8 7-13 16-13s16 5 16 13" fill="var(--highlight)" opacity="0.55"/>
+          <circle cx="42" cy="76" r="3.6" fill="var(--art-stroke)" stroke="none"/>
+          <circle cx="52" cy="78" r="3.6" fill="var(--art-stroke)" stroke="none"/>
+          <circle cx="60" cy="74" r="3.2" fill="var(--art-stroke)" stroke="none"/>
+          <circle cx="47" cy="68" r="3.2" fill="var(--art-stroke)" stroke="none"/>
+        </svg>`,
+        dumpling: `<svg viewBox="0 0 100 100" fill="none" stroke="var(--art-stroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="14" y="56" width="72" height="22" rx="6" fill="var(--highlight)" opacity="0.8"/>
+          <path d="M14 66h72"/>
+          <path d="M24 56c0-14 8-22 18-22s18 8 18 22" fill="var(--card)"/>
+          <path d="M46 56c0-13 7-20 16-20s16 7 16 20" fill="var(--card)"/>
+          <path d="M37 36c3 4 7 4 10 0M57 38c3 3 7 3 10 0" stroke-width="2"/>
+          <path d="M34 22c0-5 4-7 3-11M56 24c0-5 4-7 3-11" opacity="0.65" stroke-width="2.2"/>
+        </svg>`,
+        tea: `<svg viewBox="0 0 100 100" fill="none" stroke="var(--art-stroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M30 34h40l-4 50H34L30 34Z" fill="var(--secondary)" opacity="0.72"/>
+          <path d="M30 34h40l-2 15H32L30 34Z" fill="var(--card)"/>
+          <path d="M26 34h48" stroke-width="3"/>
+          <circle cx="40" cy="64" r="7" fill="var(--highlight)" opacity="0.9"/>
+          <circle cx="58" cy="70" r="6" fill="var(--accent)" opacity="0.9"/>
+          <path d="M62 16L54 34" stroke="var(--accent)" stroke-width="4.5"/>
+        </svg>`,
+        chowder: `<svg viewBox="0 0 100 100" fill="none" stroke="var(--art-stroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="50" cy="60" rx="34" ry="22" fill="var(--highlight)"/>
+          <ellipse cx="50" cy="52" rx="26" ry="12" fill="var(--card)"/>
+          <path d="M35 52c4-3 8-3 12 0M54 54c4-2 8-2 11 0" stroke="var(--accent)" stroke-width="2.6"/>
+          <circle cx="44" cy="49" r="2.2" fill="var(--accent)" stroke="none"/>
+          <circle cx="60" cy="50" r="2.2" fill="var(--art-stroke)" stroke="none" opacity="0.5"/>
+          <path d="M36 28c0-6 5-8 3-13M54 26c0-6 6-9 4-14" opacity="0.65" stroke-width="2.2"/>
+        </svg>`,
+        spicy: `<svg viewBox="0 0 100 100" fill="none" stroke="var(--art-stroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 52h64c0 20-13 33-32 33S18 72 18 52Z" fill="var(--accent)"/>
+          <path d="M14 52h72"/>
+          <path d="M30 44c6-8 14-8 20 0s14 8 20 0" stroke="var(--card)" stroke-width="3"/>
+          <path d="M32 64c4 4 8 4 12 0" stroke="var(--card)"/>
+          <path d="M52 24c4-8 12-8 14 0 2 7-6 14-12 10-4-2-4-6-2-10Z" fill="var(--accent)"/>
+          <path d="M59 17c1-4 4-6 7-6" stroke-width="2.2"/>
+        </svg>`
+      };
+      return svgs[type] || svgs.ramen;
+    }
+
+    /* ---------- State ---------- */
+    const state = {
+      preset: 'pnw',
+      landing: 'on',
+      mode: 'auto',
+      type: 'bricolage',
+      layout: 'cards',
+      motion: 'spring',
+      artAnim: 'float',
+      hover: 'tilt',
+      scroll: 'fade-up',
+      click: 'ripple',
+      radius: 'balanced',
+      surface: 'bordered',
+      lang: 'en',
+      category: 'all',
+      area: 'all',
+      query: '',
+      saved: new Set(['ramen-danbo', 'tp-tea']),
+      selectedSplitId: 'ramen-danbo'
+    };
+
+    const html = document.documentElement;
+    const presetGrid = document.getElementById('presetGrid');
+    const stageBadges = document.getElementById('stageBadges');
+    const placesShell = document.getElementById('placesShell');
+    const categoryChips = document.getElementById('categoryChips');
+    const storyStrip = document.getElementById('storyStrip');
+    const refNote = document.getElementById('refNote');
+    const landingStats = document.getElementById('landingStats');
+    const directoryStart = document.getElementById('directoryStart');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const drawerContent = document.getElementById('drawerContent');
+    const toast = document.getElementById('toast');
+    const searchInput = document.getElementById('searchInput');
+
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1900);
+    }
+
+    function applyAttrs() {
+      html.dataset.preset = state.preset;
+      html.dataset.landing = state.landing;
+      html.dataset.mode = state.mode;
+      html.dataset.type = state.type;
+      html.dataset.layout = state.layout;
+      html.dataset.motion = state.motion;
+      html.dataset.artAnim = state.artAnim;
+      html.dataset.hover = state.hover;
+      html.dataset.scroll = state.scroll;
+      html.dataset.click = state.click;
+      html.dataset.radius = state.radius;
+      html.dataset.surface = state.surface;
+      html.lang = state.lang === 'zh-TW' ? 'zh-Hant' : state.lang === 'zh-CN' ? 'zh-Hans' : 'en';
+
+      document.querySelectorAll('[data-ctrl]').forEach(group => {
+        const key = group.dataset.ctrl;
+        group.querySelectorAll('button').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.val === state[key]);
+        });
+      });
+      document.querySelectorAll('#viewSwitch button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.val === state.layout);
+      });
+      document.querySelectorAll('.lang-pill button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === state.lang);
+      });
+      presetGrid.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.preset === state.preset);
+      });
+
+      const presetObj = PRESETS.find(p => p.id === state.preset);
+      stageBadges.innerHTML = [
+        `<span class="stage-tag">${presetObj.name}</span>`,
+        `<span class="stage-tag">${state.type}</span>`,
+        `<span class="stage-tag">art: ${state.artAnim}</span>`,
+        `<span class="stage-tag">hover: ${state.hover}</span>`,
+        `<span class="stage-tag">enter: ${state.motion}</span>`,
+        `<span class="stage-tag">scroll: ${state.scroll}</span>`
+      ].join('');
+      refNote.innerHTML = `<div><strong>${presetObj.name}:</strong> ${presetObj.note}</div><span>${presetObj.ref}</span>`;
+    }
+
+    function renderPresetList() {
+      presetGrid.innerHTML = PRESETS.map(p => `
+        <button class="preset-btn ${p.id === state.preset ? 'active' : ''}" data-preset="${p.id}" type="button">
+          <span class="swatch-stack">
+            ${p.swatches.map(c => `<span class="swatch-dot" style="background:${c}"></span>`).join('')}
+          </span>
+          <span class="preset-meta">
+            <span class="preset-name">${p.name}</span>
+            <span class="preset-ref">${p.ref}</span>
+          </span>
+        </button>
+      `).join('');
+
+      presetGrid.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS.find(item => item.id === btn.dataset.preset);
+          state.preset = p.id;
+          state.mode = 'auto';
+          state.type = p.suggestedType;
+          state.layout = p.suggestedLayout;
+          state.motion = p.suggestedMotion;
+          state.hover = p.suggestedHover;
+          state.surface = p.suggestedSurface;
+          if (p.id !== 'instagram') state.area = 'all';
+          applyAttrs();
+          renderStories();
+          renderPlaces(true);
+          replayLanding();
+        });
+      });
+    }
+
+    /* Animated stat counters */
+    function renderStats(animate = true) {
+      const t = I18N[state.lang];
+      landingStats.innerHTML = t.stats.map((s, idx) => `
+        <div class="stat-tile">
+          <div class="stat-num" data-target="${s.num}" data-suffix="${s.suffix}">${animate ? '0' + s.suffix : s.num + s.suffix}</div>
+          <div class="stat-label">${s.label}</div>
+        </div>
+      `).join('');
+      if (!animate) return;
+      landingStats.querySelectorAll('.stat-num').forEach(el => {
+        const target = Number(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        const duration = 680;
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    function replayLanding() {
+      const landing = document.getElementById('landingSection');
+      const landingArt = document.getElementById('landingArt');
+      const landingSvg = document.getElementById('landingSvg');
+      landing.querySelectorAll('.animate-in').forEach(el => {
+        el.classList.remove('animate-in');
+        void el.offsetWidth;
+        el.classList.add('animate-in');
+      });
+      if (landingArt) {
+        landingArt.classList.add('replaying');
+        void landingSvg.offsetWidth;
+        landingArt.classList.remove('replaying');
+      }
+      if (state.artAnim !== 'parallax' && landingSvg) landingSvg.style.transform = '';
+      renderStats(true);
+    }
+
+    /* Parallax mouse tracking for landing illustration */
+    const landingSectionEl = document.getElementById('landingSection');
+    landingSectionEl.addEventListener('pointermove', e => {
+      const svg = document.getElementById('landingSvg');
+      if (!svg || state.artAnim !== 'parallax') return;
+      const rect = landingSectionEl.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      svg.style.transform = `translate(${(nx * 24).toFixed(1)}px, ${(ny * 18).toFixed(1)}px) rotateX(${(-ny * 8).toFixed(2)}deg) rotateY(${(nx * 10).toFixed(2)}deg)`;
+    });
+    landingSectionEl.addEventListener('pointerleave', () => {
+      const svg = document.getElementById('landingSvg');
+      if (svg && state.artAnim === 'parallax') svg.style.transform = '';
+    });
+
+    function renderStaticText() {
+      const t = I18N[state.lang];
+      document.getElementById('uiBrand').textContent = t.brand;
+      document.getElementById('uiRegion').textContent = t.region;
+      document.getElementById('topJumpBtn').textContent = t.jump;
+      document.getElementById('uiHeroTitle').textContent = t.heroTitle;
+      document.getElementById('uiHeroSub').textContent = t.heroSub;
+      document.getElementById('uiLandingCta').textContent = t.landingCta;
+      document.getElementById('uiScrollLabel').textContent = t.scrollLabel;
+      document.getElementById('uiDirTitle').textContent = t.dirTitle;
+      document.getElementById('uiDirSub').textContent = t.dirSub;
+      searchInput.placeholder = t.searchPlaceholder;
+      document.querySelectorAll('#viewSwitch button').forEach(btn => {
+        btn.textContent = t.views[btn.dataset.val];
+      });
+      renderStats(true);
+    }
+
+    function renderStories() {
+      const areas = ['all', 'Capitol Hill', 'International District', 'Pike Place', 'Bellevue', 'Redmond'];
+      const shortLabel = {
+        all: state.lang === 'en' ? 'All' : '全部',
+        'Capitol Hill': 'Cap Hill', 'International District': 'ID',
+        'Pike Place': 'Pike', 'Bellevue': 'Bellevue', 'Redmond': 'Redmond'
+      };
+      const iconText = { all: '★', 'Capitol Hill': '拉', 'International District': '餃', 'Pike Place': '湯', 'Bellevue': '茶', 'Redmond': '奶' };
+      storyStrip.innerHTML = areas.map(a => `
+        <button class="story-item ${state.area === a ? 'active' : ''}" data-area="${a}" type="button">
+          <span class="story-ring"><span class="story-inner">${state.lang === 'en' && a !== 'all' ? shortLabel[a].slice(0,2) : iconText[a]}</span></span>
+          <span>${shortLabel[a]}</span>
+        </button>
+      `).join('');
+      storyStrip.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.area = btn.dataset.area;
+          renderStories();
+          renderPlaces(true);
+        });
+      });
+    }
+
+    function getFilteredPlaces() {
+      const q = state.query.trim().toLowerCase();
+      return PLACES.filter(p => {
+        const matchCat = state.category === 'all' || p.tags.includes(state.category);
+        const matchArea = state.area === 'all' || p.area.en.includes(state.area);
+        const hay = [
+          p.name.en, p.name['zh-TW'], p.name['zh-CN'],
+          p.originalName, p.area.en, p.area['zh-TW'],
+          p.blurb.en, p.blurb['zh-TW'], p.blurb['zh-CN']
+        ].join(' ').toLowerCase();
+        return matchCat && matchArea && (!q || hay.includes(q));
+      });
+    }
+
+    function renderChips(count) {
+      const t = I18N[state.lang];
+      const keys = ['all', 'food', 'boba', 'dumplings', 'noodles', 'seafood'];
+      categoryChips.innerHTML = keys.map(k => `
+        <button class="filter-chip interactive-press ${state.category === k ? 'active' : ''}" data-cat="${k}" type="button">${t.cats[k]}</button>
+      `).join('') + `<span class="result-count">${t.showing(count)}</span>`;
+
+      categoryChips.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.cat;
+          renderPlaces(true);
+        });
+      });
+    }
+
+    function heartSvg(saved) {
+      return saved
+        ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.6-9C.6 8.3 2.9 4.5 6.8 4.5c2 0 3.7 1.1 5.2 2.8 1.5-1.7 3.2-2.8 5.2-2.8 3.9 0 6.2 3.8 4.4 7.5-2.1 4.3-9.6 9-9.6 9Z"/></svg>`
+        : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.7-9.6-9C.6 8.3 2.9 4.5 6.8 4.5c2 0 3.7 1.1 5.2 2.8 1.5-1.7 3.2-2.8 5.2-2.8 3.9 0 6.2 3.8 4.4 7.5-2.1 4.3-9.6 9-9.6 9Z"/></svg>`;
+    }
+
+    function pinSvg() {
+      return `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>`;
+    }
+
+    function starsHtml(rating) {
+      return `<span class="yelp-stars" aria-label="${rating} stars">★ ${rating.toFixed(1)}</span>`;
+    }
+
+    /* Wire live mouse-tracking tilt + spotlight glow on rendered cards */
+    function bindInteractiveHover() {
+      placesShell.querySelectorAll('.place-card, .place-row').forEach(card => {
+        card.addEventListener('pointermove', e => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const px = (x / rect.width) * 100;
+          const py = (y / rect.height) * 100;
+          card.style.setProperty('--mx', px + '%');
+          card.style.setProperty('--my', py + '%');
+
+          if (state.hover === 'tilt' && card.classList.contains('place-card')) {
+            const rx = ((y / rect.height) - 0.5) * -9;
+            const ry = ((x / rect.width) - 0.5) * 9;
+            card.style.transform = `perspective(760px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+          }
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    function renderPlaces(animate = false) {
+      const t = I18N[state.lang];
+      const items = getFilteredPlaces();
+      renderChips(items.length);
+
+      if (!items.length) {
+        placesShell.innerHTML = `<div style="padding:48px 20px;text-align:center;color:var(--muted);font-size:15px;">${t.noResults}</div>`;
+        return;
+      }
+
+      const animClass = animate ? 'animate-in' : '';
+
+      if (state.layout === 'list') {
+        placesShell.innerHTML = `<div class="places-list">
+          ${items.map((p, i) => `
+            <button class="place-row interactive-press ${animClass}" style="animation-delay:${i * 38}ms" data-id="${p.id}" type="button">
+              <span class="spot-glow" aria-hidden="true"></span>
+              <div class="row-thumb" style="background:${p.artBg}">${getArtSvg(p.art)}</div>
+              <div class="row-main">
+                <div class="row-name">${p.name[state.lang]} ${starsHtml(p.rating)}</div>
+                <div class="row-sub">${p.area[state.lang]}${state.lang !== 'en' ? ' · ' + p.originalName : ''}</div>
+              </div>
+              <div class="row-order">${t.orderLabel}: ${p.order[state.lang][0]}</div>
+              <span class="row-price">${p.price}</span>
+              <span class="row-action" aria-hidden="true">${pinSvg()}</span>
+            </button>
+          `).join('')}
+        </div>`;
+      } else if (state.layout === 'split') {
+        if (!items.some(p => p.id === state.selectedSplitId)) state.selectedSplitId = items[0].id;
+        const active = items.find(p => p.id === state.selectedSplitId);
+        placesShell.innerHTML = `<div class="split-wrap">
+          <div class="split-list">
+            ${items.map((p, i) => `
+              <button class="split-item interactive-press ${p.id === state.selectedSplitId ? 'selected' : ''} ${animClass}" style="animation-delay:${i * 32}ms" data-split-id="${p.id}" type="button">
+                <div class="row-thumb" style="background:${p.artBg}">${getArtSvg(p.art)}</div>
+                <div style="min-width:0;flex:1;">
+                  <div class="row-name" style="font-size:15.5px;">${p.name[state.lang]} ${starsHtml(p.rating)}</div>
+                  <div class="row-sub">${p.area[state.lang]} · ${p.price} · ${p.visits}×</div>
+                  <div class="row-sub" style="margin-top:2px;">${p.order[state.lang][0]}</div>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+          <div class="map-panel ${animClass}">
+            <div class="map-canvas" aria-label="Greater Seattle schematic map">
+              <svg viewBox="0 0 100 75" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+                <rect width="100" height="75" fill="var(--map-water)"/>
+                <path d="M22 0H54L56 32L51 75H26L20 55L28 40L22 20Z" fill="var(--map-land)"/>
+                <path d="M64 0H100V75H66L62 42L68 18Z" fill="var(--map-land)"/>
+                <path d="M36 0L40 75M24 44L100 38M46 30L100 28" stroke="var(--map-road)" stroke-width="1.3"/>
+                <path d="M44 46H74M44 54H72" stroke="var(--map-road)" stroke-width="1.1"/>
+                <text x="29" y="14" font-size="3.4" font-weight="700" fill="var(--muted)">SEATTLE</text>
+                <text x="72" y="14" font-size="3.4" font-weight="700" fill="var(--muted)">EASTSIDE</text>
+              </svg>
+              ${items.map(p => `
+                <button class="map-pin ${p.id === active.id ? 'active' : ''}" style="left:${p.mapX}%;top:${p.mapY}%;" data-pin-id="${p.id}" type="button">
+                  <span class="map-pin-dot">${p.kind === 'boba' ? '🧋' : '🍜'} ${p.name.en.split(' ')[0]}</span>
+                  <span class="map-pin-stem"></span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="map-selected-card">
+              <div style="min-width:0;">
+                <div class="card-name" style="font-size:18px;">${active.name[state.lang]}</div>
+                <div class="card-orig-name" style="margin-top:2px;">${active.area[state.lang]} · ${active.price}</div>
+                <p class="card-blurb" style="margin-top:6px;">${active.blurb[state.lang]}</p>
+              </div>
+              <button class="studio-chip active interactive-press" style="background:var(--accent);color:var(--accent-ink);border-radius:var(--r-pill);flex-shrink:0;" data-open-detail="${active.id}" type="button">Details</button>
+            </div>
+          </div>
+        </div>`;
+
+        placesShell.querySelectorAll('[data-split-id]').forEach(btn => {
+          btn.addEventListener('click', () => { state.selectedSplitId = btn.dataset.splitId; renderPlaces(false); });
+        });
+        placesShell.querySelectorAll('[data-pin-id]').forEach(btn => {
+          btn.addEventListener('click', () => { state.selectedSplitId = btn.dataset.pinId; renderPlaces(false); });
+        });
+        const openBtn = placesShell.querySelector('[data-open-detail]');
+        if (openBtn) openBtn.addEventListener('click', () => openDrawer(openBtn.dataset.openDetail));
+        return;
+      } else {
+        const cls = state.layout === 'magazine' ? 'places-magazine' : 'places-grid';
+        placesShell.innerHTML = `<div class="${cls}">
+          ${items.map((p, i) => {
+            const isSaved = state.saved.has(p.id);
+            return `
+              <article class="place-card interactive-press ${animClass}" style="animation-delay:${i * 42}ms;cursor:pointer;" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.name[state.lang]}">
+                <span class="spot-glow" aria-hidden="true"></span>
+                <div class="card-art" style="background:${p.artBg}">
+                  <span class="kind-badge">${p.kind === 'boba' ? t.kindBoba : t.kindFood}</span>
+                  <button class="save-btn ${isSaved ? 'saved' : ''}" data-save="${p.id}" type="button" aria-label="Save">${heartSvg(isSaved)}</button>
+                  ${getArtSvg(p.art)}
+                </div>
+                <div class="card-body">
+                  <div class="card-head">
+                    <h3 class="card-name">${p.name[state.lang]}</h3>
+                    <span class="card-price">${starsHtml(p.rating)} ${p.price}</span>
+                  </div>
+                  ${state.lang !== 'en' ? `<div class="card-orig-name">${p.originalName}</div>` : ''}
+                  <p class="card-blurb">${p.blurb[state.lang]}</p>
+                  <div class="card-order"><strong>${t.orderLabel}:</strong> ${p.order[state.lang][0]}</div>
+                  <div class="card-foot">
+                    <span class="area-tag">${pinSvg()} ${p.area[state.lang]}</span>
+                    <span>${p.visits} ${t.visitsSuffix}</span>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>`;
+      }
+
+      placesShell.querySelectorAll('[data-save]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const id = btn.dataset.save;
+          if (state.saved.has(id)) { state.saved.delete(id); showToast(t.removedToast); }
+          else { state.saved.add(id); showToast(t.savedToast); }
+          renderPlaces(false);
+        });
+      });
+
+      placesShell.querySelectorAll('[data-id]').forEach(el => {
+        el.addEventListener('click', () => openDrawer(el.dataset.id));
+        el.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(el.dataset.id); }
+        });
+      });
+
+      bindInteractiveHover();
+    }
+
+    function openDrawer(id) {
+      const p = PLACES.find(item => item.id === id);
+      if (!p) return;
+      const t = I18N[state.lang];
+      drawerContent.innerHTML = `
+        <div class="drawer-art" style="background:${p.artBg}">
+          <button class="drawer-close" id="drawerClose" type="button" aria-label="Close">✕</button>
+          ${getArtSvg(p.art)}
+        </div>
+        <div class="drawer-body">
+          <div>
+            <h2 class="drawer-title" id="drawerTitle">${p.name[state.lang]}</h2>
+            ${state.lang !== 'en' ? `<div style="color:var(--muted);font-size:14px;margin-top:4px;">${p.originalName}</div>` : ''}
+          </div>
+          <div class="drawer-pills">
+            <span class="drawer-pill">${p.kind === 'boba' ? t.kindBoba : t.kindFood}</span>
+            <span class="drawer-pill">${p.area[state.lang]}</span>
+            <span class="drawer-pill">${p.price}</span>
+            <span class="drawer-pill">${p.visits} ${t.visitsSuffix}</span>
+          </div>
+          <div class="drawer-section"><p>${p.blurb[state.lang]}</p></div>
+          <div class="drawer-section">
+            <h3>${t.orderLabel}</h3>
+            <ul class="order-list">${p.order[state.lang].map(item => `<li>${item}</li>`).join('')}</ul>
+          </div>
+          <div class="drawer-section">
+            <h3>${t.tipsLabel}</h3>
+            <p>${p.tips[state.lang]}</p>
+          </div>
+          <a class="drawer-cta interactive-press" href="${p.mapsUrl}" target="_blank" rel="noopener noreferrer">
+            ${pinSvg()} ${t.openMaps}
+          </a>
+        </div>
+      `;
+      drawerBackdrop.classList.add('open');
+      document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    }
+    function closeDrawer() { drawerBackdrop.classList.remove('open'); }
+
+    /* ---------- Scroll Reveal Observer ---------- */
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('waiting');
+        }
+      });
+    }, { threshold: 0.08 });
+
+    function replayScrollReveal() {
+      if (state.landing === 'off' || state.scroll === 'none') {
+        directoryStart.classList.remove('waiting');
+        return;
+      }
+      directoryStart.classList.add('waiting');
+      revealObs.unobserve(directoryStart);
+      requestAnimationFrame(() => revealObs.observe(directoryStart));
+    }
+
+    function scrollToDirectory() {
+      directoryStart.classList.remove('waiting');
+      directoryStart.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* ---------- Global Ripple Effect (when click="ripple") ---------- */
+    document.addEventListener('click', e => {
+      if (state.click !== 'ripple') return;
+      const btn = e.target.closest('.landing-cta, .filter-chip, .drawer-cta');
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const dot = document.createElement('span');
+      dot.className = 'ripple-dot';
+      dot.style.width = dot.style.height = size + 'px';
+      dot.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      dot.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      btn.appendChild(dot);
+      setTimeout(() => dot.remove(), 540);
+    });
+
+    /* ---------- Event Wiring ---------- */
+    document.querySelectorAll('[data-ctrl]').forEach(group => {
+      const key = group.dataset.ctrl;
+      group.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state[key] = btn.dataset.val;
+          applyAttrs();
+          if (key === 'layout' || key === 'motion') renderPlaces(true);
+          if (key === 'landing') {
+            if (state.landing === 'on') replayLanding();
+            else directoryStart.classList.remove('waiting');
+          }
+          if (key === 'scroll') replayScrollReveal();
+          if (key === 'artAnim') replayLanding();
+        });
+      });
+    });
+
+    document.querySelectorAll('#viewSwitch button').forEach(btn => {
+      btn.addEventListener('click', () => { state.layout = btn.dataset.val; applyAttrs(); renderPlaces(true); });
+    });
+
+    document.querySelectorAll('.lang-pill button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.lang = btn.dataset.lang;
+        applyAttrs();
+        renderStaticText();
+        renderStories();
+        renderPlaces(true);
+      });
+    });
+
+    document.getElementById('landingCta').addEventListener('click', scrollToDirectory);
+    document.getElementById('scrollCueBtn').addEventListener('click', scrollToDirectory);
+    document.getElementById('topJumpBtn').addEventListener('click', scrollToDirectory);
+
+    searchInput.addEventListener('input', () => { state.query = searchInput.value; renderPlaces(false); });
+
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      replayLanding();
+      replayScrollReveal();
+      renderPlaces(true);
+      showToast(I18N[state.lang].replayToast);
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const recipe = {
+        preset: state.preset,
+        landing: state.landing,
+        mode: state.mode,
+        typography: state.type,
+        layout: state.layout,
+        entranceMotion: state.motion,
+        illustrationMotion: state.artAnim,
+        hoverEffect: state.hover,
+        scrollReveal: state.scroll,
+        clickFeel: state.click,
+        radius: state.radius,
+        surface: state.surface,
+        languageTested: state.lang
+      };
+      const text = JSON.stringify(recipe, null, 2);
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(I18N[state.lang].copiedToast);
+      } catch {
+        prompt('Copy your design picks:', text);
+      }
+    });
+
+    drawerBackdrop.addEventListener('click', e => { if (e.target === drawerBackdrop) closeDrawer(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('mobile-open');
+    });
+
+    /* ---------- Init ---------- */
+    renderPresetList();
+    renderStaticText();
+    renderStories();
+    applyAttrs();
+    renderPlaces(true);
+    revealObs.observe(directoryStart);
+  </script>
+</body>
+</html>

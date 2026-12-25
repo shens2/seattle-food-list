@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="lunch-on-the-plate-bento-animated" class="lb-icon" width="24" height="24" viewBox="0 0 24 24" overflow="visible" role="img" aria-labelledby="lb-title lb-desc" stroke-linecap="round" stroke-linejoin="round">
+<!-- SVG created with Arrow, by QuiverAI (https://quiver.ai) -->
+  <title id="lb-title">Taiwanese takeout bento</title>
+  <desc id="lb-desc">A black three-compartment tray holds scallion-topped fried chicken, braised tofu with cabbage and greens, and rice with sweet corn and sliced pork belly. Wooden chopsticks lift a halved soy-braised egg from the corn and set it back down.</desc>
+  <style>
+    .lb-motion { transform-box: view-box; transform-origin: 0 0; }
+    .lb-travel { animation: lb-lift 3.2s cubic-bezier(.38,0,.32,1) infinite; }
+    .lb-tilt { animation: lb-tip 3.2s ease-in-out infinite; }
+    .lb-sticks { animation: lb-approach 3.2s ease-in-out infinite; }
+    .lb-far { animation: lb-pinch-far 3.2s ease-in-out infinite; }
+    .lb-near { animation: lb-pinch-near 3.2s ease-in-out infinite; }
+    .lb-contact { animation: lb-unweight 3.2s ease-in-out infinite; }
+    @keyframes lb-lift {
+      0%, 32%, 79%, 100% { transform: translate(0,0); }
+      51%, 58% { transform: translate(1.75px,-16.35px); }
+    }
+    @keyframes lb-tip {
+      0%, 32%, 79%, 100% { transform: rotate(0deg); }
+      51% { transform: rotate(-10deg); }
+      58% { transform: rotate(-8deg); }
+    }
+    @keyframes lb-approach {
+      0%, 7% { opacity: 0; transform: translate(9.3px,-14.4px); }
+      16% { opacity: 1; }
+      24%, 86% { opacity: 1; transform: translate(0,0); }
+      96%, 100% { opacity: 0; transform: translate(9.3px,-14.4px); }
+    }
+    @keyframes lb-pinch-far {
+      0%, 24%, 86%, 100% { transform: rotate(5.5deg); }
+      32%, 79% { transform: rotate(0deg); }
+    }
+    @keyframes lb-pinch-near {
+      0%, 24%, 86%, 100% { transform: rotate(-5.5deg); }
+      32%, 79% { transform: rotate(0deg); }
+    }
+    @keyframes lb-unweight {
+      0%, 32%, 79%, 100% { opacity: .56; }
+      40%, 72% { opacity: 0; }
+    }
+    /* Add lb-hover to the root for hover- or focus-only playback when inline. */
+    .lb-icon.lb-hover:not(:hover):not(:focus-within) .lb-motion { animation: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .lb-icon .lb-motion { animation: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="lb-plastic" x1="0" y1="0" x2=".16" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#4f5b62"/>
+      <stop offset=".29" stop-color="#333d42"/>
+      <stop offset=".74" stop-color="#22292d"/>
+      <stop offset="1" stop-color="#39454b"/>
+    </linearGradient>
+    <radialGradient id="lb-contact-ink">
+      <stop stop-color="#633a20"/>
+      <stop offset=".48" stop-color="#633a20" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#633a20" stop-opacity="0"/>
+    </radialGradient>
+    <g id="lb-kernel">
+      <path d="M-.87.03C-.93-.38-.64-.68-.14-.73.36-.82.79-.56.87-.17.97.25.71.57.25.67-.22.79-.78.58-.87.03Z" stroke="#aa692e" stroke-width=".17"/>
+      <path d="M-.63-.22C-.51-.52-.15-.64.17-.59.33-.56.47-.48.53-.36.24-.41-.05-.37-.31-.2-.46-.11-.61-.11-.63-.22Z" fill="#fff1d7" opacity=".62"/>
+      <path d="M-.57.39C-.1.57.39.47.66.18" fill="none" stroke="#c47d2c" stroke-width=".15" opacity=".75"/>
+    </g>
+    <g id="lb-pork-slice">
+      <path d="M.06 1.13 5.94-.06Q6.18-.12 6.39.06L7.52 1.04Q7.68 1.17 7.68 1.40V2.79Q7.68 3.01 7.44 3.07L1.50 4.24Q1.22 4.30 1.01 4.12L.08 3.26Q-.07 3.12-.07 2.90V1.43Q-.07 1.23.06 1.13Z" fill="#633a20" stroke="#18312a" stroke-width=".36"/>
+      <path d="M.02 1.43 1.34 2.48V4.13Q1.24 4.19 1.11 4.08L.13 3.18Q.02 3.08.02 2.89Z" fill="#91522a"/>
+      <path d="M.07 1.89 1.35 2.98C3.29 2.64 5.63 2.17 7.58 1.69V2.17C5.65 2.68 3.33 3.13 1.35 3.47L.07 2.38Z" fill="#fff1d7"/>
+      <path d="M.07 2.73 1.35 3.80C3.45 3.41 5.56 3.01 7.58 2.48V2.73C5.50 3.26 3.50 3.68 1.39 4.06L.10 2.98Z" fill="#e9b360"/>
+      <path d="M.06 1.13 5.94-.06Q6.18-.12 6.39.06L7.52 1.04Q7.72 1.24 7.40 1.35L1.53 2.51Q1.25 2.57 1.06 2.40L.06 1.49Q-.13 1.30.06 1.13Z" stroke="#18312a" stroke-width=".27"/>
+      <path d="M.69 1.31 5.97.23 6.34.49 2.11 1.41Q1.32 1.58.69 1.31Z" fill="#c47d2c"/>
+      <path d="m1.84 1.41 1.64-.32m.58-.13.22-.04" fill="none" stroke="#e9b360" stroke-width=".18" opacity=".8"/>
+      <path d="m2.00 2.11 1.02-.21m2.31-.49.79-.18" fill="none" stroke="#633a20" stroke-width=".17" opacity=".8"/>
+    </g>
+  </defs>
+  <g stroke="#18312a">
+    <path d="M4.57 1.03H19.78C21.14 1.03 21.98 1.81 22.08 3.05L23.37 19.43C23.54 21.47 22.07 22.93 19.99 22.97H3.99C1.83 22.95.46 21.58.64 19.54L2.09 3.15C2.21 1.83 3.08 1.03 4.57 1.03Z" fill="#22292d" stroke-width=".58"/>
+    <path d="M4.57 1.03H19.78C21.14 1.03 21.98 1.81 22.08 3.05L23.31 18.67C23.45 20.31 22.11 21.55 20.18 21.58H3.82C1.85 21.56.48 20.43.64 18.81L2.09 3.15C2.21 1.83 3.08 1.03 4.57 1.03Z" fill="url(#lb-plastic)" stroke-width=".52"/>
+    <path d="M4.47 2.63H10.41Q11.47 2.63 11.44 3.69L11.30 8.59Q11.28 9.66 10.21 9.66H3.94Q2.64 9.66 2.77 8.46L3.32 3.80Q3.45 2.63 4.47 2.63Z" fill="#20272b" stroke-width=".44"/>
+    <path d="M13.76 2.63H19.49Q20.54 2.63 20.66 3.71L21.18 8.60Q21.28 9.66 20.20 9.66H13.87Q12.74 9.66 12.72 8.59L12.64 3.72Q12.63 2.63 13.76 2.63Z" fill="#20272b" stroke-width=".44"/>
+    <path d="M3.93 10.92H20.19Q21.55 10.92 21.63 12.20L22.03 18.36Q22.15 20.20 20.12 20.30H3.85Q1.91 20.28 2.03 18.49L2.60 12.26Q2.71 10.92 3.93 10.92Z" fill="#20272b" stroke-width=".46"/>
+  </g>
+  <g fill="none">
+    <path d="M1.40 16.57 2.64 3.27Q2.78 1.59 4.64 1.59H14.24M15.17 1.59H19.66Q21.35 1.59 21.53 3.11L21.81 6.10" stroke="#7d8892" stroke-width=".29"/>
+    <path d="M1.25 18.14Q.98 20.59 3.82 20.97H8.48M16.36 20.97H20.08Q22.77 20.83 22.71 18.66L22.52 16.26" stroke="#7d8892" stroke-width=".27"/>
+    <path d="M3.68 10.26H20.46M12.08 3.44 12.02 8.94M3.95 22.24H19.91Q21.53 22.24 22.26 21.14" stroke="#4f5b62" stroke-width=".32"/>
+    <path d="M4.53 10.24H9.07M15.91 10.24H19.31M12.07 4.08 12.03 6.75M5.07 22.25H8.21" stroke="#7d8892" stroke-width=".19" opacity=".81"/>
+  </g>
+  <g stroke="#18312a" stroke-width=".32">
+    <path d="M3.80 4.17Q3.79 3.59 4.44 3.56 4.75 3.04 5.46 3.20 6.11 3.06 6.46 3.53 7.00 3.66 7.05 4.24L7.34 5.00Q7.37 5.56 6.79 5.73 6.34 6.32 5.62 6.00 4.89 6.31 4.53 5.86 3.83 5.89 3.70 5.29 3.38 4.79 3.80 4.17Z" fill="#d68f2c"/>
+    <path d="M7.31 4.09Q7.60 3.49 8.24 3.55 8.78 3.20 9.38 3.59 9.95 3.55 10.17 4.09 10.75 4.45 10.51 5.08 10.81 5.62 10.26 5.99 10.12 6.46 9.46 6.39 8.98 6.72 8.43 6.43 7.79 6.57 7.46 6.12 6.92 5.98 6.97 5.36 6.70 4.67 7.31 4.09Z" fill="#c47d2c"/>
+    <path d="M3.51 6.82Q3.42 6.18 4.10 6.01 4.31 5.56 4.91 5.66 5.48 5.34 6.06 5.79 6.64 5.74 6.99 6.33 7.52 6.53 7.38 7.18 7.75 7.68 7.18 8.09 7.03 8.72 6.27 8.74 5.78 9.18 5.15 8.96 4.59 9.25 4.13 8.80 3.47 8.76 3.43 8.16 3.03 7.58 3.51 6.82Z" fill="#c47d2c"/>
+    <path d="M5.77 5.98Q5.97 5.53 6.49 5.53 6.94 5.11 7.53 5.34 8.09 5.20 8.49 5.67 9.05 5.86 8.96 6.45 9.28 6.99 8.78 7.33 8.60 7.84 7.99 7.80 7.40 8.13 6.93 7.82 6.29 7.97 5.95 7.50 5.42 7.32 5.55 6.76 5.34 6.33 5.77 5.98Z" fill="#d68f2c"/>
+    <path d="M7.26 7.52Q7.30 6.96 7.88 6.78 8.21 6.28 8.87 6.47 9.41 6.18 9.90 6.56 10.53 6.47 10.72 7.04 11.10 7.35 10.86 7.90 11.00 8.44 10.45 8.65 10.19 9.13 9.61 9.04 9.12 9.36 8.61 9.08 7.92 9.21 7.65 8.71 7.11 8.46 7.26 7.52Z" fill="#d68f2c"/>
+  </g>
+  <g fill="none">
+    <path d="M4.19 4.42q.06-.38.48-.37l.39-.38.51.05m2.10.83.38-.43.59.04.40-.18m-5.19 3.08.42-.20.29-.43.48.03m1.08-.15.51-.16.36-.35.51.13m.24 1.85.41-.38.53.02.36-.29.52.13" stroke="#e9b360" stroke-width=".26"/>
+    <path d="m4.20 8.27.67.05.46.24.50-.18m.27-1.49.43.27.40-.06m1.06 1.37.48.03.40.24.53-.15.54-.02m-.11-3.28.22-.39" stroke="#91522a" stroke-width=".27"/>
+    <path d="m5.93 4.07.20.15m3.25.44.19.17m-4.78 2.65.22-.14m1.92-.76.20.05m2.49 1.42.27-.16" stroke="#91522a" stroke-width=".25"/>
+    <path d="m4.86 4.85.51-.28m2.01.24.48.18m1.15-.28.20-.37m-3.66 2.97.50.14m2.77.34.46-.26m.64.71.47-.10" stroke="#18312a" stroke-width=".46"/>
+    <path d="m4.86 4.85.51-.28m2.01.24.48.18m1.15-.28.20-.37m-3.66 2.97.50.14m2.77.34.46-.26m.64.71.47-.10" stroke="#799852" stroke-width=".27"/>
+  </g>
+  <path d="m4.66 5.40.32.12-.24.23-.33-.07Zm4.37.49.35-.12.21.24-.44.16ZM6.47 8.10l.32-.21.22.17-.29.31Z" fill="#4e6d3b"/>
+  <g stroke="#18312a" stroke-width=".31">
+    <path d="M13.24 6.53Q13.09 5.56 13.57 5.04 13.35 4.28 13.87 4.05 14.07 3.38 14.83 3.47 15.27 3.10 15.83 3.61 16.47 3.15 17.08 3.65 17.66 3.28 18.21 3.70 18.82 3.26 19.35 3.72 20.08 3.74 20.19 4.42 20.73 4.88 20.44 5.54 21.01 6.22 20.65 6.97 19.00 7.98 16.19 7.66Z" fill="#2d4a3a"/>
+    <path d="M13.34 6.13Q14.28 5.52 15.12 5.96 15.84 5.79 16.39 6.35L18.13 5.86Q18.91 5.62 19.45 6.05 20.12 5.91 20.53 6.43 21.01 7.05 20.80 7.46 21.15 7.96 20.72 8.36 20.79 8.93 20.05 9.15 19.48 9.46 18.87 9.13 18.15 9.53 17.42 9.16 16.68 9.47 16.01 9.18 15.43 9.46 14.79 9.11 14.11 9.25 13.69 8.75 13.14 8.69 13.19 8.15 12.82 7.73 13.17 7.24 12.99 6.65 13.34 6.13Z" fill="#dce5d5"/>
+  </g>
+  <path d="M13.69 5.23Q14.09 4.71 14.07 4.29 14.78 4.63 15.40 5.52L15.74 5.12Q15.16 4.41 15.40 3.82 16.46 4.22 16.85 4.96L17.36 4.68Q17.33 4.35 17.67 3.91 18.34 4.37 18.43 4.78 18.59 4.32 19.22 4.08 19.59 4.42 19.56 4.86 20.04 4.96 20.10 5.40L18.16 6.16 15.04 6.50Z" fill="#4e6d3b"/>
+  <path d="M13.66 6.68Q14.23 6.44 14.88 7.03M13.70 7.66q.06.52.74.62l1.22.35m.52.19 1.26-.12m1.46-.06 1.20-.43.29-.43" fill="none" stroke="#b7bf73" stroke-width=".32"/>
+  <path d="m13.79 7.14.63.17m4.75 1.70.53-.40.62-.12" fill="none" stroke="#cdcf6d" stroke-width=".25"/>
+  <g stroke="#18312a" stroke-width=".35">
+    <path d="M14.02 5.67Q13.99 5.44 14.29 5.35L17.77 4.39Q17.99 4.33 18.21 4.45L20.10 5.57Q20.28 5.68 20.27 5.87L20.25 7.38Q20.24 7.60 20.03 7.68L16.45 8.91Q16.20 9 15.99 8.87L14.19 7.60Q14.01 7.47 14.01 7.25Z" fill="#c47d2c"/>
+    <path d="M16.23 6.92 20.25 5.76V7.38Q20.24 7.60 20.03 7.68L16.45 8.91Q16.33 8.95 16.23 8.92Z" fill="#d68f2c" stroke="none"/>
+    <path d="M14.11 5.46 17.77 4.39Q17.99 4.33 18.21 4.45L20.10 5.57Q20.37 5.72 20.05 5.83L16.44 7.04Q16.22 7.11 16.00 6.97L14.13 5.79Q13.90 5.63 14.11 5.46Z" fill="#e9b360" stroke-width=".29"/>
+    <path d="M16.23 7.11V8.88" fill="none" stroke="#91522a" stroke-width=".23"/>
+  </g>
+  <path d="m14.76 5.55 3.13-.87.44.17m-3.63 1.60.82.54m1.35.53 2.73-.93" fill="none" stroke="#f9d983" stroke-width=".21" opacity=".79"/>
+  <path d="m15.62 5.85.22.12m1.49-.54.31-.10m.85.31.24-.08m-1.35 2.55.24-.08" fill="none" stroke="#91522a" stroke-width=".19" opacity=".72"/>
+  <path d="M3.05 12.58Q3.14 11.93 3.83 11.93 4.40 11.40 5.14 11.66 5.78 11.34 6.47 11.65 7.10 11.33 7.80 11.58 8.54 11.31 9.24 11.59 10.18 11.32 10.89 11.66 11.67 11.31 12.49 11.63 13.26 11.37 14.11 11.64 14.98 11.30 15.72 11.59 16.54 11.38 17.38 11.63 18.15 11.37 18.84 11.73 19.66 11.51 20.22 11.96 21.04 11.93 21.12 12.73L21.57 18.21Q21.69 19.45 20.58 19.64 19.84 20.07 18.95 19.80 18.10 20.15 17.24 19.89 16.46 20.16 15.65 19.92 14.77 20.17 13.99 19.92 13.07 20.15 12.22 19.93 11.37 20.15 10.57 19.92 9.73 20.15 8.91 19.91 8.05 20.13 7.20 19.91 6.39 20.12 5.59 19.87 4.78 20.08 4.03 19.78 2.47 19.87 2.48 18.48Z" fill="#d1c7a6" stroke="#18312a" stroke-width=".31"/>
+  <path d="M3.31 12.63Q3.44 12.20 3.99 12.15 4.53 11.69 5.18 11.91 5.86 11.55 6.52 11.89 7.30 11.54 7.92 11.82 8.61 11.52 9.31 11.82 10.15 11.55 10.89 11.86 11.71 11.52 12.48 11.82 13.25 11.56 14.10 11.84 14.93 11.52 15.72 11.79 16.61 11.57 17.37 11.83 18.13 11.58 18.83 11.92 19.63 11.71 20.10 12.14 20.76 12.12 20.86 12.79L21.29 17.99Q21.43 19.06 20.41 19.18 19.73 19.58 18.92 19.35 18.08 19.67 17.21 19.44 16.42 19.70 15.64 19.46 14.77 19.70 13.95 19.46 13.06 19.64 12.24 19.45 11.36 19.69 10.53 19.46 9.72 19.71 8.89 19.44 8.02 19.70 7.20 19.46 6.40 19.69 5.60 19.40 4.80 19.59 4.11 19.32 2.73 19.46 2.76 18.37Z" fill="#fff1d7"/>
+  <path d="m3.40 12.98.39-.28m7.53-.59.39.03m-8.79 5.17.27-.34m.02 1.72.41.22m1.91.30.44.11m3.18-.07.38.13m2.85-.13.42.13m7.31-.54.41-.22m.43-4.72-.11-.35" fill="none" stroke="#b9af8e" stroke-width=".21"/>
+  <g>
+    <path d="M3.58 13.47Q3.55 12.88 4.34 12.71 4.67 11.97 5.48 12.18 6.22 11.81 6.99 12.12 7.72 11.79 8.46 12.13 9.18 11.83 9.96 12.14 10.92 11.83 11.50 12.36 12.04 12.58 11.85 13.44 12.33 14.15 12.08 14.95 12.51 15.54 12.15 16.33 12.55 16.98 12.09 17.72 12.30 18.44 11.58 18.88 10.83 19.33 10.04 18.91 9.24 19.33 8.45 18.99 7.58 19.33 6.84 18.97 5.97 19.31 5.28 18.96 4.36 19.25 3.99 18.61 3.30 18.51 3.23 17.87 2.82 17.30 3.18 16.62 2.94 15.88 3.26 15.13 2.99 14.33 3.58 13.47Z" fill="#d68f2c" stroke="#aa692e" stroke-width=".22"/>
+    <use href="#lb-kernel" fill="#f9d983" transform="translate(4.94 12.83) rotate(-13)"/>
+    <use href="#lb-kernel" fill="#e9b360" transform="translate(6.48 12.74) rotate(8)"/>
+    <use href="#lb-kernel" fill="#f9d983" transform="translate(8.01 12.73) rotate(-8)"/>
+    <use href="#lb-kernel" fill="#e9b360" transform="translate(9.54 12.76) rotate(15)"/>
+    <use href="#lb-kernel" fill="#f9d983" transform="translate(11.04 12.86) rotate(-11)"/>
+    <use href="#lb-kernel" fill="#e9b360" transform="translate(4.12 14.10) rotate(-18)"/>
+    <use href="#lb-kernel" fill="#f9d983" transform="translate(5.75 14.02) rotate(9)"/>
+    <use href="#lb-kernel" fill="#e9b360" transform="translate(7.41 14.04) rotate(-7)"/>
+    <use href="#lb-kernel" fill="#f9d983" transform="translate(9.02 14.03) rotate(-13)"/>
+    <use href="#lb-kernel" fill="#e9b360" transform="translate(10.61 14.11) rotate(10)"/>
+    <use href="#lb-kernel" fill="#f9d983" transform="translate(3.97 15.55) rotate(10)"/>
+    <use href="#lb-kernel" fill="#e9b360" transform="translate(5.56 15.48) rotate(-13)"/>
+    <use href="#lb-kernel" fill="#f9d983" transform="translate(7.16 15.51) rotate(10)"/>
+    <use href="#lb-kernel" fill="#e9b360" transform="translate(8.75 15.48) rotate(-5)"/>
+    <use href="#lb-kernel" fill="#f9d983" transform="translate(10.37 15.50) rotate(-12)"/>
+    <use href="#lb-kernel" fill="#e9b360" transform="translate(11.66 15.52) rotate(13)"/>
+    <use href="#lb-kernel" fill="#e9b360" transform="translate(3.95 17.06) rotate(-18)"/>
+    <use href="#lb-kernel" fill="#f9d983" transform="translate(5.55 16.94) rotate(13)"/>
+    <use href="#lb-kernel" fill="#e9b360" transform="translate(7.13 17.04) rotate(-12)"/>
+    <use href="#lb-kernel" fill="#f9d983" transform="translate(8.78 17.02) rotate(10)"/>
+    <use href="#lb-kernel" fill="#e9b360" transform="translate(10.44 16.99) rotate(-9)"/>
+    <use href="#lb-kernel" fill="#f9d983" transform="translate(11.63 17.12) rotate(12)"/>
+    <use href="#lb-kernel" fill="#f9d983" transform="translate(4.73 18.33) rotate(11)"/>
+    <use href="#lb-kernel" fill="#e9b360" transform="translate(6.33 18.39) rotate(-10)"/>
+    <use href="#lb-kernel" fill="#f9d983" transform="translate(7.97 18.36) rotate(9)"/>
+    <use href="#lb-kernel" fill="#e9b360" transform="translate(9.58 18.36) rotate(-8)"/>
+    <use href="#lb-kernel" fill="#f9d983" transform="translate(11.17 18.31) rotate(9)"/>
+  </g>
+  <use href="#lb-pork-slice" fill="#91522a" transform="translate(12.12 12.04) rotate(2)"/>
+  <use href="#lb-pork-slice" fill="#aa612e" transform="translate(13.54 13.81) rotate(-2)"/>
+  <use href="#lb-pork-slice" fill="#91522a" transform="translate(11.69 15.26) rotate(1)"/>
+  <ellipse class="lb-motion lb-contact" cx="7.18" cy="17.12" rx="3.21" ry="1.84" fill="url(#lb-contact-ink)" opacity=".56"/>
+  <g transform="translate(6.97 15.99)">
+    <g class="lb-motion lb-travel">
+      <g class="lb-motion lb-tilt">
+        <g class="lb-motion lb-sticks" opacity="0">
+          <g transform="rotate(-51) translate(12.75 -.87)">
+            <g class="lb-motion lb-far">
+              <path d="M-12.90-1.65-.04-.35Q.34-.34.35-.01.34.33-.02.34L-12.94-1.30Q-13.12-1.33-13.10-1.47-13.09-1.62-12.90-1.65Z" fill="#9f7032" stroke="#18312a" stroke-width=".33"/>
+              <path d="m-10.82-1.29 10.63 1.16" fill="none" stroke="#e9b360" stroke-width=".14"/>
+            </g>
+          </g>
+        </g>
+        <g transform="rotate(26)">
+          <path d="M-2.72-.39C-2.61-1.44-1.52-1.99-.28-1.91 1.09-1.83 2.66-1.12 2.79-.20 2.96.96 1.74 1.97.22 2.06-1.34 2.16-2.85 1.30-2.75.13Z" fill="#b69156" stroke="#18312a" stroke-width=".4"/>
+          <path d="M-2.63-.19C-2.41.83-1.27 1.39.07 1.40 1.26 1.41 2.31 1.02 2.67.38 2.48 1.31 1.33 1.92.19 1.96-1.04 2.01-2.59 1.39-2.63.40Z" fill="#91522a" opacity=".53"/>
+          <path d="M-2.72-.39C-2.61-1.44-1.52-1.99-.28-1.91 1.09-1.83 2.66-1.12 2.79-.20 2.91.73 1.62 1.49.19 1.52-1.30 1.55-2.88.80-2.72-.39Z" fill="#d68f2c" stroke="#633a20" stroke-width=".22"/>
+          <path d="M-2.41-.43C-2.27-1.28-1.35-1.70-.29-1.63.92-1.56 2.21-1.02 2.46-.31 2.58.30 1.58.99.31 1.15-.95 1.32-2.55.60-2.41-.43Z" fill="#e9b360" opacity=".67"/>
+          <ellipse cx="-.59" cy="-.23" rx="1.12" ry="1.03" fill="#e9b360" stroke="#91522a" stroke-width=".22"/>
+          <path d="M-1.62-.34C-1.55-.85-1.04-1.19-.51-1.15-.01-1.12.40-.77.43-.34.41.13-.03.49-.60.52-1.15.54-1.67.16-1.62-.34Z" fill="#f9d983"/>
+          <path d="M-1.34-.54q.16-.29.55-.35M.51-1.35q.59.13 1.05.44" fill="none" stroke="#fff1d7" stroke-width=".16" opacity=".73"/>
+        </g>
+        <g class="lb-motion lb-sticks" opacity="0">
+          <g transform="rotate(-51) translate(13.75 .55)">
+            <g class="lb-motion lb-near">
+              <path d="M-13.97 1.77 0-.34Q.37-.38.39-.03.41.30.06.35L-13.94 2.11Q-14.16 2.12-14.17 1.97-14.18 1.83-13.97 1.77Z" fill="#c47d2c" stroke="#18312a" stroke-width=".34"/>
+              <path d="M-11.35 1.54-.09-.13" fill="none" stroke="#f9d983" stroke-width=".16" opacity=".89"/>
+              <path d="M-4.12.77-.10.19" fill="none" stroke="#9f7032" stroke-width=".13"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

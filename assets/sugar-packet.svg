@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="48" viewBox="0 0 64 48" fill="none">
+  <!-- Classic HK Cha Chaan Teng diner sugar packet (matches Pacific Field Guide palette) -->
+  <g>
+    <!-- Body with crimped zigzag edges and torn lower-right pouring corner -->
+    <path d="M 8 10 L 11 7 L 15 10 L 19 7 L 23 10 L 27 7 L 31 10 L 35 7 L 39 10 L 43 7 L 47 10 L 51 7 L 55 10 L 56 30 L 49 39 L 47 36 L 43 39 L 39 36 L 35 39 L 31 36 L 27 39 L 23 36 L 19 39 L 15 36 L 11 39 L 8 36 Z" fill="#FFFDF7" stroke="#18312A" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Soft right paper fold shadow -->
+    <path d="M 46 9 L 54 11 L 55 29 L 49 37 L 45 35 Z" fill="#ECE7D9"/>
+    <!-- Vintage HK cafe terracotta-amber band -->
+    <rect x="10" y="18" width="43" height="11" fill="#C45D3E"/>
+    <line x1="10" y1="18" x2="53" y2="18" stroke="#18312A" stroke-width="1.4"/>
+    <line x1="10" y1="29" x2="53" y2="29" stroke="#18312A" stroke-width="1.4"/>
+    <!-- Subtle diamond sugar emblem & label -->
+    <path d="M 20 23.5 L 23 20.5 L 26 23.5 L 23 26.5 Z" fill="#FFFDF7"/>
+    <text x="37" y="26.2" text-anchor="middle" fill="#FFFDF7" font-family="Poppins, Arial, sans-serif" font-size="6.8" font-weight="800" letter-spacing="0.5">SUGAR</text>
+    <!-- Crisp diagonal crease glint -->
+    <line x1="14" y1="13" x2="26" y2="13" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Subtle dark opening at torn spout corner -->
+    <path d="M 55.2 30.2 L 49.4 37.8" stroke="#18312A" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+</svg>

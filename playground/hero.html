@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dune Hero Playground — Samuel's Seattle List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Poppins", system-ui, -apple-system, sans-serif;
+      background: #141C1B;
+      color: #F4EFE6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Compact Top Control Bar ---------- */
+    .controls {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 10px 18px;
+      background: rgba(16, 26, 24, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .ctrl-brand {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: rgba(244, 239, 230, 0.92);
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+    .pill {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(244, 239, 230, 0.84);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+      white-space: nowrap;
+    }
+    .pill:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+    .pill.active {
+      background: #D6843E;
+      border-color: #E79B56;
+      color: #1A120B;
+    }
+    .pill-ghost.active {
+      background: rgba(244, 239, 230, 0.94);
+      border-color: transparent;
+      color: #182724;
+    }
+    .swatch-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: -1px;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    /* ---------- Variant Theme Tokens ---------- */
+    .stage-wrap[data-theme="arrakis"] {
+      --sky: linear-gradient(180deg, #56736E 0%, #7C9993 42%, #B5CBC4 72%, #D7E2DC 83%);
+      --ink: #F5F0E6;
+      --ink-muted: rgba(245, 240, 230, 0.82);
+      --accent: #C96A2E;
+      --accent-ink: #1C1009;
+      --haze: rgba(215, 226, 220, 0.65);
+      --mist-tint: rgba(235, 225, 205, 0.24);
+      --dune-far: #C47A40;
+      --dune-mid: #964922;
+      --dune-near: #5E2A15;
+      --dune-front: #36160B;
+      --dune-glow: rgba(232, 160, 88, 0.32);
+      --stat-ink: #F7EBDD;
+      --stat-sub: rgba(247, 235, 221, 0.72);
+      --stat-line: rgba(247, 235, 221, 0.22);
+      --btn-bg: #E2D5BE;
+      --btn-ink: #1D1510;
+      --moon: rgba(242, 247, 244, 0.36);
+      --img-filter: drop-shadow(0 26px 40px rgba(24, 38, 36, 0.26));
+      --rain-opacity: 0.72;
+      --grain-opacity: 0.08;
+      --wanderer: #2B170F;
+    }
+
+    .stage-wrap[data-theme="monsoon"] {
+      --sky: linear-gradient(180deg, #D5DFDB 0%, #E7ECE8 44%, #DCE0D4 72%, #EEDDC4 85%);
+      --ink: #18312A;
+      --ink-muted: rgba(24, 49, 42, 0.78);
+      --accent: #B86428;
+      --accent-ink: #FFF9F0;
+      --haze: rgba(238, 221, 196, 0.68);
+      --mist-tint: rgba(182, 128, 76, 0.12);
+      --dune-far: #DEB382;
+      --dune-mid: #BA7D48;
+      --dune-near: #8F542D;
+      --dune-front: #61351A;
+      --dune-glow: rgba(244, 200, 138, 0.36);
+      --stat-ink: #FFF6E8;
+      --stat-sub: rgba(255, 246, 232, 0.78);
+      --stat-line: rgba(255, 246, 232, 0.26);
+      --btn-bg: #18312A;
+      --btn-ink: #F5F0E6;
+      --moon: rgba(255, 249, 238, 0.52);
+      --img-filter: drop-shadow(0 22px 34px rgba(24, 49, 42, 0.16));
+      --rain-opacity: 0.62;
+      --grain-opacity: 0.05;
+      --wanderer: #3E2110;
+    }
+
+    .stage-wrap[data-theme="storm"] {
+      --sky: linear-gradient(180deg, #162425 0%, #243A3B 38%, #475D59 68%, #9A724F 84%);
+      --ink: #F6ECD9;
+      --ink-muted: rgba(246, 236, 217, 0.78);
+      --accent: #E88A38;
+      --accent-ink: #1C1008;
+      --haze: rgba(214, 152, 92, 0.34);
+      --mist-tint: rgba(232, 165, 92, 0.15);
+      --dune-far: #A9602B;
+      --dune-mid: #6E3618;
+      --dune-near: #3B1B0D;
+      --dune-front: #1A0C06;
+      --dune-glow: rgba(245, 165, 82, 0.42);
+      --stat-ink: #FCECD2;
+      --stat-sub: rgba(252, 236, 210, 0.66);
+      --stat-line: rgba(252, 236, 210, 0.18);
+      --btn-bg: #E88A38;
+      --btn-ink: #1A0E07;
+      --moon: rgba(232, 214, 184, 0.2);
+      --img-filter: drop-shadow(0 0 42px rgba(232, 138, 56, 0.16));
+      --rain-opacity: 0.55;
+      --grain-opacity: 0.11;
+      --wanderer: #140905;
+    }
+
+    .stage-wrap[data-theme="bone"] {
+      --sky: linear-gradient(180deg, #CFD9D3 0%, #E7E9E2 46%, #F1ECDF 74%, #E8DAC3 86%);
+      --ink: #1E2E2A;
+      --ink-muted: rgba(30, 46, 42, 0.72);
+      --accent: #A85B2C;
+      --accent-ink: #FCF8F0;
+      --haze: rgba(232, 218, 195, 0.72);
+      --mist-tint: rgba(180, 146, 108, 0.12);
+      --dune-far: #DFC09C;
+      --dune-mid: #C29268;
+      --dune-near: #9B6B46;
+      --dune-front: #6E472D;
+      --dune-glow: rgba(250, 228, 194, 0.4);
+      --stat-ink: #FBF6EC;
+      --stat-sub: rgba(251, 246, 236, 0.78);
+      --stat-line: rgba(251, 246, 236, 0.26);
+      --btn-bg: #1E2E2A;
+      --btn-ink: #F7F2E7;
+      --moon: rgba(255, 255, 255, 0.5);
+      --img-filter: drop-shadow(0 18px 30px rgba(42, 54, 50, 0.12));
+      --rain-opacity: 0.48;
+      --grain-opacity: 0.045;
+      --wanderer: #4D301D;
+    }
+
+    .stage-wrap[data-theme="original"] {
+      --sky: linear-gradient(180deg, #DCE5E1 0%, #F2F4F3 68%, #E6ECE9 100%);
+      --ink: #18312A;
+      --ink-muted: rgba(24, 49, 42, 0.75);
+      --accent: #C47D2C;
+      --accent-ink: #FFFFFF;
+      --haze: transparent;
+      --mist-tint: transparent;
+      --dune-far: transparent;
+      --dune-mid: transparent;
+      --dune-near: transparent;
+      --dune-front: transparent;
+      --dune-glow: transparent;
+      --stat-ink: #18312A;
+      --stat-sub: rgba(24, 49, 42, 0.65);
+      --stat-line: rgba(24, 49, 42, 0.14);
+      --btn-bg: #18312A;
+      --btn-ink: #F2F4F3;
+      --moon: transparent;
+      --img-filter: none;
+      --rain-opacity: 0;
+      --grain-opacity: 0;
+      --wanderer: transparent;
+    }
+
+    /* ---------- Single Full-Viewport Hero ---------- */
+    .stage-wrap {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background: var(--sky);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 66px;
+      transition: background 420ms ease, color 300ms ease;
+    }
+
+    /* Subtle Dune poster moon disc */
+    .poster-moon {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: min(56vw, 640px);
+      aspect-ratio: 1 / 1;
+      transform: translate(-50%, -44%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, var(--moon) 0%, transparent 72%);
+      pointer-events: none;
+      z-index: 1;
+      transition: background 420ms ease;
+    }
+
+    /* Subtle drifting desert dust haze */
+    .dust-band {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: 12%;
+      height: 36%;
+      background:
+        radial-gradient(60% 80% at 30% 60%, var(--haze) 0%, transparent 70%),
+        radial-gradient(50% 70% at 75% 55%, var(--mist-tint) 0%, transparent 72%);
+      filter: blur(18px);
+      pointer-events: none;
+      z-index: 2;
+      animation: hazeDrift 18s ease-in-out infinite alternate;
+    }
+    @keyframes hazeDrift {
+      0% { transform: translateX(-2.5%); }
+      100% { transform: translateX(2.5%); }
+    }
+
+    /* Subtle cinema film grain */
+    .grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    /* Optional subtle desert rain/sand streaks overlay */
+    .weather-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      opacity: var(--rain-opacity);
+      transition: opacity 300ms ease;
+      overflow: hidden;
+    }
+    .weather-layer.mode-haze { opacity: 0.45; }
+    .weather-layer.mode-none { opacity: 0; }
+
+    .hero-inner {
+      position: relative;
+      z-index: 6;
+      width: min(1240px, 100%);
+      margin: auto;
+      padding: 28px 36px 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+      align-items: center;
+      gap: 28px 40px;
+      flex: 1;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+    }
+    .hero-brand-line {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 4.6vw, 58px);
+      line-height: 1.06;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      transition: letter-spacing 260ms ease, font-weight 260ms ease;
+    }
+    .stage-wrap.type-dune .hero-title {
+      font-family: "Montserrat", "Poppins", sans-serif;
+      font-weight: 300;
+      font-size: clamp(32px, 4.2vw, 54px);
+      letter-spacing: 0.14em;
+      line-height: 1.22;
+      text-transform: uppercase;
+    }
+    .stage-wrap.type-dune .hero-brand-line {
+      font-family: "Montserrat", sans-serif;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-size: 11.5px;
+    }
+    .hero-sub {
+      margin: 0 0 28px;
+      max-width: 48ch;
+      font-size: clamp(15px, 1.35vw, 17.5px);
+      line-height: 1.62;
+      color: var(--ink-muted);
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+      transition: transform 180ms ease, box-shadow 180ms ease, background 280ms ease, color 280ms ease;
+    }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22); }
+
+    .hero-art {
+      display: grid;
+      place-items: center;
+      position: relative;
+      transform: translateY(18px);
+    }
+    .hero-art img {
+      width: min(100%, 500px);
+      height: auto;
+      display: block;
+      filter: var(--img-filter);
+      transition: filter 320ms ease;
+    }
+
+    /* Full-width sweeping Dune ridges anchored at bottom */
+    .dunes-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: min(30vh, 250px);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .dunes-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .dune-glow {
+      position: absolute;
+      left: 50%;
+      bottom: 14%;
+      width: 72%;
+      height: 140px;
+      transform: translateX(-50%);
+      background: radial-gradient(50% 60% at 50% 65%, var(--dune-glow), transparent 75%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Bottom stats sitting cleanly inside the foreground dune */
+    .hero-footer {
+      position: relative;
+      z-index: 7;
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      padding: 0 36px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px 32px;
+    }
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      padding-left: 18px;
+      border-left: 1px solid var(--stat-line);
+    }
+    .stat-item:first-child { padding-left: 0; border-left: 0; }
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--stat-ink);
+      letter-spacing: -0.02em;
+    }
+    .stage-wrap.type-dune .stat-num {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+    }
+    .stat-label {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--stat-sub);
+    }
+
+    /* Compact palette readout strip */
+    .palette-chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(8px);
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .stage-wrap[data-theme="original"] .palette-chip-bar {
+      background: rgba(24, 49, 42, 0.08);
+      border-color: rgba(24, 49, 42, 0.14);
+      color: #18312A;
+    }
+    .sw-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--stat-ink);
+    }
+    .sw-chip i {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.4);
+      display: inline-block;
+    }
+
+    /* ---------- Compare All Grid View ---------- */
+    .compare-view {
+      display: none;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 84px 24px 60px;
+    }
+    body.compare-mode .stage-wrap { display: none; }
+    body.compare-mode .compare-view { display: block; }
+
+    .compare-head {
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .compare-head h2 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .compare-head p { margin: 0; font-size: 13.5px; color: rgba(244, 239, 230, 0.68); }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .cmp-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,0.14);
+      background: #1B2524;
+      cursor: pointer;
+      transition: transform 200ms ease, border-color 180ms ease;
+    }
+    .cmp-card:hover { transform: translateY(-3px); border-color: #E79B56; }
+    .cmp-stage {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      min-height: 0;
+      padding-top: 0;
+      overflow: hidden;
+      background: var(--sky);
+      color: var(--ink);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      padding: 20px 26px 46px;
+      gap: 14px;
+    }
+    .cmp-stage .cmp-title {
+      margin: 0 0 8px;
+      font-size: clamp(18px, 2vw, 24px);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .cmp-stage .cmp-sub {
+      margin: 0;
+      font-size: 11.5px;
+      line-height: 1.48;
+      color: var(--ink-muted);
+      max-width: 34ch;
+    }
+    .cmp-stage .cmp-art {
+      position: relative;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+    }
+    .cmp-stage .cmp-art img {
+      width: min(100%, 240px);
+      filter: var(--img-filter);
+    }
+    .cmp-stage .cmp-copy { position: relative; z-index: 5; }
+    .cmp-stage .dunes-layer { height: 34%; }
+    .cmp-meta {
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #17201F;
+    }
+    .cmp-meta h3 { margin: 0 0 2px; font-size: 14.5px; font-weight: 700; color: #F4EFE6; }
+    .cmp-meta span { font-size: 12px; color: rgba(244, 239, 230, 0.65); }
+    .cmp-swatches { display: flex; gap: 5px; }
+    .cmp-swatches i {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.28);
+      display: inline-block;
+    }
+
+    /* Rain / wind streaks inside SVG layer */
+    @keyframes slantStreak {
+      0% { transform: translate(20px, -40px); opacity: 0; }
+      20% { opacity: 0.45; }
+      80% { opacity: 0.35; }
+      100% { transform: translate(-60px, 120px); opacity: 0; }
+    }
+    .streak { animation: slantStreak 3.8s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .dust-band, .streak { animation: none !important; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; padding: 24px 22px 0; text-align: left; }
+      .hero-art { transform: translateY(8px); }
+      .hero-art img { max-width: 340px; }
+      .hero-footer { padding: 0 22px 22px; }
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Controls -->
+  <header class="controls">
+    <div class="ctrl-group" id="themeBtns">
+      <span class="ctrl-brand">Hero Playground</span>
+      <button type="button" class="pill active" data-set-theme="arrakis">
+        <span class="swatch-dot" style="background:linear-gradient(135deg,#6F8F89 50%,#A85426 50%)"></span>01 Arrakis Dusk
+      </button>
+      <button type="button" class="pill" data-set-theme="monsoon">
+        <span class="swatch-dot" style="background:linear-gradient(135deg,#DCE4E0 50%,#B87846 50%)"></span>02 Monsoon Mist
+      </button>
+      <button type="button" class="pill" data-set-theme="storm">
+        <span class="swatch-dot" style="background:linear-gradient(135deg,#243A3B 50%,#E88A38 50%)"></span>03 Spice Storm
+      </button>
+      <button type="button" class="pill" data-set-theme="bone">
+        <span class="swatch-dot" style="background:linear-gradient(135deg,#ECE8DD 50%,#B58258 50%)"></span>04 Bone Mirage
+      </button>
+      <button type="button" class="pill" data-set-theme="original">
+        <span class="swatch-dot" style="background:linear-gradient(135deg,#F2F4F3 50%,#18312A 50%)"></span>Current
+      </button>
+    </div>
+
+    <div class="ctrl-group">
+      <button type="button" class="pill pill-ghost" id="typeToggle">Dune wide type</button>
+      <button type="button" class="pill pill-ghost active" id="viewCompareBtn">Compare all</button>
+    </div>
+  </header>
+
+  <!-- Single Full-Viewport Preview -->
+  <main class="stage-wrap" id="singleStage" data-theme="arrakis">
+    <div class="poster-moon"></div>
+    <div class="dust-band"></div>
+    <div class="dune-glow"></div>
+    <div class="grain"></div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-brand-line">Samuel's Seattle List</div>
+        <h1 class="hero-title">Greater Seattle eats &amp; boba, curated by Samuel.</h1>
+        <p class="hero-sub">Everyone calls Seattle a food desert — fair enough. Still, a handful of honest, reasonably priced spots keep us going. Here's my list.</p>
+        <button type="button" class="hero-cta">
+          <span>Explore the list</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="hero-art">
+        <img id="heroImg" src="hero/hero-arrakis-dusk.svg" alt="Recolored Seattle food desert oasis illustration" />
+      </div>
+    </div>
+
+    <!-- Sweeping Layered Desert Dunes -->
+    <div class="dunes-layer" aria-hidden="true">
+      <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
+        <!-- Far sun-lit ridge -->
+        <path d="M0,120 C210,64 380,118 640,94 C910,70 1130,36 1440,92 L1440,260 L0,260 Z" fill="var(--dune-far)" />
+        <!-- Mid shadow slope -->
+        <path d="M0,148 C260,124 440,86 730,136 C990,180 1200,112 1440,128 L1440,260 L0,260 Z" fill="var(--dune-mid)" />
+        <!-- Subtle solitary traveler silhouette on mid ridge -->
+        <g transform="translate(1058, 127) scale(0.95)" fill="var(--wanderer)" opacity="0.72">
+          <circle cx="0" cy="-14" r="2.2"/>
+          <path d="M-2,-11 Q1,-12 2.4,-9 L4,2 Q0,1 -3,4 L-6,2 Q-4,-5 -2,-11 Z"/>
+          <path d="M-2,2 L-3,12 M1,2 L3,12" stroke="var(--wanderer)" stroke-width="1.35" stroke-linecap="round"/>
+        </g>
+        <!-- Deep foreground ridge -->
+        <path d="M0,174 C290,214 540,134 860,170 C1120,198 1280,152 1440,164 L1440,260 L0,260 Z" fill="var(--dune-near)" />
+        <path d="M0,210 C320,184 620,232 960,204 C1190,184 1340,200 1440,192 L1440,260 L0,260 Z" fill="var(--dune-front)" />
+      </svg>
+    </div>
+
+    <footer class="hero-footer">
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-num">37</span>
+          <span class="stat-label">spots</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">6</span>
+          <span class="stat-label">types of cuisine</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">4</span>
+          <span class="stat-label">neighborhoods</span>
+        </div>
+      </div>
+
+      <div class="palette-chip-bar" id="paletteBar"></div>
+    </footer>
+  </main>
+
+  <!-- Compare All View -->
+  <section class="compare-view" id="compareView">
+    <div class="compare-head">
+      <h2>Desert Oasis Hero Variants</h2>
+      <p>Click any variant to open its full-viewport 100vh preview with live SVG recoloring and dune ridges.</p>
+    </div>
+    <div class="compare-grid" id="compareGrid"></div>
+  </section>
+
+  <script>
+    const THEMES = {
+      arrakis: {
+        name: '01 Arrakis Dusk',
+        desc: 'Direct Dune 2021 poster palette: muted celadon-teal sky meeting deep burnt-sienna spice dunes.',
+        img: 'hero/hero-arrakis-dusk.svg',
+        swatches: [
+          ['Sky', '#56736E'],
+          ['Haze', '#B5CBC4'],
+          ['Spice', '#C96A2E'],
+          ['Dune', '#5E2A15'],
+          ['Sand', '#F5F0E6']
+        ]
+      },
+      monsoon: {
+        name: '02 Monsoon Mist',
+        desc: 'Daylight Seattle fog warming into clay-ochre dunes — easiest drop-in upgrade from the current app.',
+        img: 'hero/hero-monsoon-mist.svg',
+        swatches: [
+          ['Fog', '#E7ECE8'],
+          ['Ink', '#18312A'],
+          ['Ochre', '#BA7D48'],
+          ['Clay', '#8F542D'],
+          ['Umber', '#61351A']
+        ]
+      },
+      storm: {
+        name: '03 Spice Storm',
+        desc: 'Moody twilight storm teal where the ramen, boba, and oasis glow brightly like a desert campfire.',
+        img: 'hero/hero-spice-storm.svg',
+        swatches: [
+          ['Storm', '#162425'],
+          ['Slate', '#475D59'],
+          ['Glow', '#E88A38'],
+          ['Rust', '#6E3618'],
+          ['Void', '#1A0C06']
+        ]
+      },
+      bone: {
+        name: '04 Bone Mirage',
+        desc: 'Sun-bleached gallery linen-celadon with quiet sculptural sandstone ridges.',
+        img: 'hero/hero-bone-mirage.svg',
+        swatches: [
+          ['Linen', '#F1ECDF'],
+          ['Glass', '#597776'],
+          ['Sand', '#DFC09C'],
+          ['Dune', '#9B6B46'],
+          ['Pine', '#1E2E2A']
+        ]
+      },
+      original: {
+        name: 'Current Hero',
+        desc: 'Today’s flat Pacific Field Guide hero for side-by-side comparison.',
+        img: '../assets/hero-oasis.svg',
+        swatches: [
+          ['Paper', '#F2F4F3'],
+          ['Pine', '#18312A'],
+          ['Amber', '#C47D2C'],
+          ['Teal', '#3A6678'],
+          ['Sage', '#DCE5D5']
+        ]
+      }
+    };
+
+    const singleStage = document.getElementById('singleStage');
+    const heroImg = document.getElementById('heroImg');
+    const paletteBar = document.getElementById('paletteBar');
+    const viewCompareBtn = document.getElementById('viewCompareBtn');
+    const typeToggle = document.getElementById('typeToggle');
+    const compareGrid = document.getElementById('compareGrid');
+
+    function setTheme(key) {
+      const t = THEMES[key] || THEMES.arrakis;
+      singleStage.setAttribute('data-theme', key);
+      heroImg.src = t.img;
+      paletteBar.innerHTML = t.swatches
+        .map(([label, hex]) => `<span class="sw-chip"><i style="background:${hex}"></i>${label} ${hex}</span>`)
+        .join('');
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === key);
+      });
+    }
+
+    function buildCompareGrid() {
+      compareGrid.innerHTML = Object.entries(THEMES).map(([key, t]) => `
+        <article class="cmp-card" data-pick="${key}">
+          <div class="stage-wrap cmp-stage" data-theme="${key}">
+            <div class="poster-moon"></div>
+            <div class="dust-band"></div>
+            <div class="cmp-copy">
+              <div class="hero-brand-line" style="font-size:10px;margin-bottom:6px">Samuel's Seattle List</div>
+              <h3 class="cmp-title">Greater Seattle eats &amp; boba, curated by Samuel.</h3>
+              <p class="cmp-sub">Everyone calls Seattle a food desert — fair enough. Still, a handful of honest spots keep us going.</p>
+            </div>
+            <div class="cmp-art">
+              <img src="${t.img}" alt="${t.name}" />
+            </div>
+            <div class="dunes-layer" aria-hidden="true">
+              <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
+                <path d="M0,120 C210,64 380,118 640,94 C910,70 1130,36 1440,92 L1440,260 L0,260 Z" fill="var(--dune-far)" />
+                <path d="M0,148 C260,124 440,86 730,136 C990,180 1200,112 1440,128 L1440,260 L0,260 Z" fill="var(--dune-mid)" />
+                <path d="M0,174 C290,214 540,134 860,170 C1120,198 1280,152 1440,164 L1440,260 L0,260 Z" fill="var(--dune-near)" />
+                <path d="M0,210 C320,184 620,232 960,204 C1190,184 1340,200 1440,192 L1440,260 L0,260 Z" fill="var(--dune-front)" />
+              </svg>
+            </div>
+          </div>
+          <div class="cmp-meta">
+            <div>
+              <h3>${t.name}</h3>
+              <span>${t.desc}</span>
+            </div>
+            <div class="cmp-swatches">
+              ${t.swatches.map(([, hex]) => `<i style="background:${hex}" title="${hex}"></i>`).join('')}
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      compareGrid.querySelectorAll('[data-pick]').forEach(card => {
+        card.addEventListener('click', () => {
+          document.body.classList.remove('compare-mode');
+          viewCompareBtn.classList.remove('active');
+          setTheme(card.dataset.pick);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.body.classList.remove('compare-mode');
+        viewCompareBtn.classList.remove('active');
+        setTheme(btn.dataset.setTheme);
+      });
+    });
+
+    typeToggle.addEventListener('click', () => {
+      const on = singleStage.classList.toggle('type-dune');
+      typeToggle.classList.toggle('active', on);
+      document.querySelectorAll('.cmp-stage').forEach(el => el.classList.toggle('type-dune', on));
+    });
+
+    viewCompareBtn.addEventListener('click', () => {
+      const on = document.body.classList.toggle('compare-mode');
+      viewCompareBtn.classList.toggle('active', on);
+    });
+
+    // Default to Arrakis Dusk in Compare view so all 4 variants + Current are visible at once?
+    // Actually start in Single 100vh Arrakis Dusk (dramatic full-viewport Dune reveal!) with "Compare all" highlighted right in the bar.
+    viewCompareBtn.classList.remove('active');
+    buildCompareGrid();
+    setTheme('storm');
+  </script>
+</body>
+</html>

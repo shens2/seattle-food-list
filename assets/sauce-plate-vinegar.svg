@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="44" viewBox="0 0 64 44" fill="none">
+  <!-- Small ceramic dipping saucer with Chinkiang black vinegar & ginger threads -->
+  <g>
+    <ellipse cx="32" cy="27" rx="28" ry="13.5" fill="#18312A"/>
+    <ellipse cx="32" cy="24.5" rx="27.5" ry="12.8" fill="#FFF1D7" stroke="#18312A" stroke-width="1.6"/>
+    <ellipse cx="32" cy="24" rx="22" ry="9.5" fill="#DCE5D5"/>
+    <!-- Deep black-amber vinegar pool -->
+    <ellipse cx="32" cy="24.6" rx="19" ry="7.6" fill="#241509"/>
+    <ellipse cx="32" cy="24.1" rx="16.5" ry="6" fill="#3D2E19"/>
+    <!-- Delicate glossy rim reflection -->
+    <path d="M 19.5 22.8 C 23 19.8 30 19.4 35.5 20.4" stroke="#9F7032" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
+    <!-- Fine pale golden ginger threads floating on top -->
+    <path d="M 24 23.6 Q 28 22.2 32 23.8" stroke="#F9D983" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 28 25.8 Q 33 24.4 38 25.6" stroke="#E9B360" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M 33 22.8 Q 37 22.0 40 23.4" stroke="#FFF1D7" stroke-width="1.4" stroke-linecap="round" opacity="0.9"/>
+  </g>
+</svg>
