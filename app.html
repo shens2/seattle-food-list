@@ -196,6 +196,31 @@
     .topbar.scrolled .icon-btn { border-color: var(--border); background: var(--surface); color: var(--ink); }
     .topbar.scrolled .icon-btn:hover { background: var(--pill-bg); }
 
+    .bgm-btn {
+      width: 34px; height: 34px;
+      color: var(--hero-ink);
+      opacity: 0.88;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .topbar.scrolled .bgm-btn {
+      background: var(--pill-bg);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    .bgm-btn .bgm-icon-on { display: none; }
+    .bgm-btn .bgm-icon-off { display: block; opacity: 0.72; }
+    .bgm-btn.is-playing { opacity: 1; }
+    .bgm-btn.is-playing .bgm-icon-on { display: block; }
+    .bgm-btn.is-playing .bgm-icon-off { display: none; }
+    .bgm-btn.is-playing .bgm-wave { stroke: #E89242; }
+    .topbar.scrolled .bgm-btn.is-playing .bgm-wave { stroke: var(--accent); }
+    .bgm-btn.is-playing .bgm-wave.w2 { animation: bgmPulse 2.2s ease-in-out infinite; }
+    @keyframes bgmPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
     /* =========================================================
        Full-Viewport Landing Screen
        ========================================================= */
@@ -1788,6 +1813,18 @@
         <button type="button" data-lang="zh-TW">繁</button>
         <button type="button" data-lang="zh-CN">简</button>
       </div>
+      <button type="button" class="icon-btn bgm-btn" id="bgmToggle" aria-label="Mute background music" aria-pressed="false" title="Mute background music">
+        <svg class="bgm-icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path class="bgm-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path class="bgm-wave w2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="bgm-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
     </nav>
   </header>
 
@@ -1905,6 +1942,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <audio id="bgmAudio" src="assets/audio/bgm.mp3" loop preload="auto" playsinline></audio>
   <script src="quiver-inline-anims.js"></script>
   <script>
     /* =========================================================
@@ -3213,6 +3251,8 @@
         openMaps: 'Open in Google Maps',
         copyName: 'Copy name',
         copiedName: 'Place name copied',
+        bgmMute: 'Mute background music',
+        bgmUnmute: 'Play background music',
         showing: (n, total) => `Showing ${n} of ${total} spots`,
         clearFilters: 'Clear filters',
         noResults: 'No spots match those filters yet.',
@@ -3260,6 +3300,8 @@
         openMaps: '在 Google Maps 開啟',
         copyName: '複製店名',
         copiedName: '已複製店名',
+        bgmMute: '靜音背景音樂',
+        bgmUnmute: '播放背景音樂',
         showing: (n, total) => `顯示 ${n} / ${total} 間`,
         clearFilters: '清除篩選',
         noResults: '找不到符合條件的店家。',
@@ -3307,6 +3349,8 @@
         openMaps: '在 Google Maps 打开',
         copyName: '复制店名',
         copiedName: '已复制店名',
+        bgmMute: '静音背景音乐',
+        bgmUnmute: '播放背景音乐',
         showing: (n, total) => `显示 ${n} / ${total} 家`,
         clearFilters: '清除筛选',
         noResults: '没有符合条件的门店。',
@@ -4238,6 +4282,7 @@
       });
       sortSelect.value = state.sort;
       Array.from(sortSelect.options).forEach(opt => { opt.textContent = t.sort[opt.value]; });
+      if (typeof updateBgmUi === 'function') updateBgmUi();
     }
 
     function renderFilters() {
@@ -4702,6 +4747,70 @@
       if (e.key === 'Escape') closeWikiCard();
     });
 
+    /* Background Music (auto-loop @ 40% volume with mute/unmute) */
+    const BGM_VOLUME = 0.4;
+    const BGM_MUTE_KEY = 'samuels-seattle-list-bgm-muted';
+    const bgmAudio = document.getElementById('bgmAudio');
+    const bgmToggle = document.getElementById('bgmToggle');
+    let bgmUserMuted = false;
+    try { bgmUserMuted = localStorage.getItem(BGM_MUTE_KEY) === '1'; } catch {}
+    bgmAudio.volume = BGM_VOLUME;
+    bgmAudio.loop = true;
+
+    function updateBgmUi() {
+      const t = I18N[state.lang];
+      const playing = !bgmAudio.paused && !bgmAudio.muted && !bgmUserMuted;
+      bgmToggle.classList.toggle('is-playing', playing);
+      bgmToggle.setAttribute('aria-pressed', String(playing));
+      const label = playing ? t.bgmMute : t.bgmUnmute;
+      bgmToggle.setAttribute('aria-label', label);
+      bgmToggle.title = label;
+    }
+
+    function tryPlayBgm() {
+      if (bgmUserMuted) { updateBgmUi(); return Promise.resolve(false); }
+      bgmAudio.muted = false;
+      bgmAudio.volume = BGM_VOLUME;
+      return bgmAudio.play().then(() => {
+        updateBgmUi();
+        return true;
+      }).catch(() => {
+        updateBgmUi();
+        return false;
+      });
+    }
+
+    function armBgmFirstGesture() {
+      const unlock = e => {
+        if (e.target && e.target.closest && e.target.closest('#bgmToggle')) return;
+        cleanup();
+        if (!bgmUserMuted && bgmAudio.paused) tryPlayBgm();
+      };
+      const cleanup = () => {
+        document.removeEventListener('pointerdown', unlock, true);
+        document.removeEventListener('keydown', unlock, true);
+      };
+      document.addEventListener('pointerdown', unlock, true);
+      document.addEventListener('keydown', unlock, true);
+    }
+
+    bgmToggle.addEventListener('click', () => {
+      const isPlaying = !bgmAudio.paused && !bgmAudio.muted && !bgmUserMuted;
+      if (isPlaying) {
+        bgmUserMuted = true;
+        bgmAudio.muted = true;
+        bgmAudio.pause();
+        try { localStorage.setItem(BGM_MUTE_KEY, '1'); } catch {}
+        updateBgmUi();
+      } else {
+        bgmUserMuted = false;
+        try { localStorage.setItem(BGM_MUTE_KEY, '0'); } catch {}
+        tryPlayBgm();
+      }
+    });
+    bgmAudio.addEventListener('play', updateBgmUi);
+    bgmAudio.addEventListener('pause', updateBgmUi);
+
     /* Init */
     renderChrome();
     renderStats();
@@ -4709,6 +4818,11 @@
     renderPlaces(true);
     updateHeader();
     initApiConfig();
+    if (!bgmUserMuted) {
+      tryPlayBgm().then(started => { if (!started) armBgmFirstGesture(); });
+    } else {
+      updateBgmUi();
+    }
   </script>
 </body>
 </html>
